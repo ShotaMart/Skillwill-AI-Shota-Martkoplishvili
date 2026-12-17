@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ქვიზ-საიტი AI-ით: Google AI Studio Build — პრაქტიკული დავალება</title>
+<meta name="description" content="ლექციის პრეზენტაციიდან AI-ით შეადგენ 30 ქვიზის კითხვას, Google AI Studio-ს Build რეჟიმში ააწყობ ქვიზ-საიტს საერთო რეიტინგით და უფასოდ გამოაქვეყნებ. ავტორი: შოთა მარტყოფლიშვილი.">
+<meta name="author" content="შოთა მარტყოფლიშვილი (Shota Martkoplishvili)">
+<link rel="canonical" href="https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-ai-history-quiz-site/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shota Martkoplishvili">
+<meta property="og:title" content="ქვიზ-საიტი AI-ით: Google AI Studio Build — პრაქტიკული დავალება">
+<meta property="og:description" content="ლექციის პრეზენტაციიდან AI-ით შეადგენ 30 ქვიზის კითხვას, Google AI Studio-ს Build რეჟიმში ააწყობ ქვიზ-საიტს საერთო რეიტინგით და უფასოდ გამოაქვეყნებ. ავტორი: შოთა მარტყოფლიშვილი.">
+<meta property="og:url" content="https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-ai-history-quiz-site/">
+<meta property="og:image" content="https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/assets/og.png">
+<meta property="og:locale" content="ka_GE">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "@id": "https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-ai-history-quiz-site/#resource",
+ "url": "https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-ai-history-quiz-site/",
+ "name": "AI-ის ისტორიის ქვიზ-საიტი: 30 კითხვიდან საერთო რეიტინგამდე",
+ "headline": "ქვიზ-საიტი AI-ით: Google AI Studio Build — პრაქტიკული დავალება",
+ "description": "ლექციის პრეზენტაციიდან AI-ით შეადგენ 30 ქვიზის კითხვას, Google AI Studio-ს Build რეჟიმში ააწყობ ქვიზ-საიტს საერთო რეიტინგით და უფასოდ გამოაქვეყნებ. ავტორი: შოთა მარტყოფლიშვილი.",
+ "inLanguage": "ka",
+ "learningResourceType": "პრაქტიკული დავალება",
+ "educationalLevel": "დამწყები",
+ "teaches": [
+  "vibe coding",
+  "Google AI Studio Build",
+  "ქვიზის შედგენა AI-ით",
+  "საიტის გამოქვეყნება"
+ ],
+ "keywords": "vibe coding, Google AI Studio Build, ქვიზ-საიტი, Firebase Firestore, AI-ის ისტორია",
+ "isAccessibleForFree": true,
+ "datePublished": "2026-12-18",
+ "dateModified": "2026-12-18",
+ "image": "https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/assets/og.png",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "isPartOf": {
+  "@id": "https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/#page"
+ },
+ "about": "შესავალი ხელოვნურ ინტელექტში",
+ "author": {
+  "@type": "Person",
+  "@id": "https://shotamart.github.io/#person",
+  "name": "Shota Martkoplishvili",
+  "alternateName": "შოთა მარტყოფლიშვილი",
+  "url": "https://shotamart.github.io/"
+ },
+ "provider": {
+  "@type": "EducationalOrganization",
+  "name": "Skillwill",
+  "url": "https://skillwill.edu.ge/"
+ }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f141c);--ink:light-dark(#111827,#eef1f5);--body:light-dark(#4b5563,#b6bfcb);--mut:light-dark(#6b7280,#8a95a5);
+--red:light-dark(#d52b1e,#ff5a4c);--redf:light-dark(#fef2f2,#2a1513);--redl:light-dark(#fecaca,#6b2620);
+--ok:light-dark(#17633f,#4ade80);--okf:light-dark(#ecfdf3,#0f2a1c);
+--card:light-dark(#f8fafc,#161d27);--line:light-dark(#e2e8f0,#2a3443);--navy:#0f172a;--field:light-dark(#ffffff,#0f141c)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Georgian","Segoe UI",Sylfaen,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
+.alt{background:var(--card)}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(23px,3vw,31px);line-height:1.15;margin:0 0 8px;font-weight:800}
+h3{font-size:19px;margin:0 0 4px;font-weight:800}
+p{margin:0 0 10px;max-width:72ch}
+a{color:var(--red)}
+.top{background:var(--navy);color:#fff}
+.top p{color:#cbd5e1;font-size:17px}
+.kick{color:#fca5a5;font-weight:600;font-size:15px;margin-bottom:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.facts span{border:1px solid #334155;border-radius:999px;padding:6px 14px;font-size:15px;color:#e2e8f0}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.mode{background:#111c33;border:1.5px solid #334155;border-radius:16px;padding:16px 18px}
+.mode b{display:block;font-size:18px;color:#fff}
+.tag{display:inline-block;background:#d52b1e;color:#fff;font-weight:800;border-radius:8px;padding:0 10px;margin-bottom:8px}
+.tag.g{background:#475569}
+.mode small{display:block;color:#cbd5e1;font-size:15px;line-height:1.5}
+.sub{color:var(--body)}
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.steps>li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.alt .steps>li{background:var(--field)}
+.n{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--red);font-weight:600;font-size:15px;min-height:30px}
+details p,details ul,details ol{color:var(--body);font-size:15px;margin:6px 0 0}
+details ul,details ol{padding-left:20px}
+details li{margin:3px 0}
+.k{font-weight:600;color:var(--ink)}
+.warn{background:var(--redf);border:1px solid var(--redl);border-radius:14px;padding:14px 16px;margin-top:16px}
+.q{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:600}
+.sample{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:6px;color:var(--ink);font-size:15px}
+.msgs{max-height:360px;overflow:auto;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 46px;margin:10px 0 0;font-size:15px}
+.msgs li{margin:3px 0}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.cp{font:inherit;font-size:14px;font-weight:600;background:none;border:1.5px solid var(--red);color:var(--red);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.cp:disabled{opacity:.45;cursor:not-allowed}
+.main{background:var(--red);color:#fff;border-color:var(--red)}
+.cp:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cell label{display:block;font-size:14px;color:var(--mut);margin-top:10px}
+input,textarea{font:inherit;font-size:16px;width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--red)}
+textarea{min-height:86px;resize:vertical}
+textarea.big{min-height:160px;font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;margin-top:10px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.nums label{font-size:14px;color:var(--mut);display:block}
+.nums .wide{grid-column:span 2}
+.check{display:grid;gap:6px;margin-top:10px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.check label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;font-size:15px}
+.ctrl{margin-top:10px;border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--field);color:var(--mut)}
+.ctrl.good{background:var(--okf);color:var(--ok);border-color:transparent}
+.ctrl.bad{background:var(--redf);color:var(--red);border-color:var(--redl)}
+.key{background:var(--okf);border-radius:10px;padding:8px 12px;margin-top:6px;color:var(--ok);font-weight:600;font-size:15px}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+.cmp th{color:var(--mut);font-weight:600;font-size:14px}
+.cmp td.y{color:var(--ok);font-weight:600}
+.cmp td.x{color:var(--red);font-weight:600}
+.cmp td.r{color:var(--ok);font-weight:800}
+.tablewrap{overflow-x:auto}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.met{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:grid;grid-template-columns:12em minmax(0,1fr) 5.5em;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:7px}
+.row .v{text-align:right;font-weight:600}
+.concl{display:grid;gap:12px;margin-top:16px}
+.concl label{font-weight:600}
+.note{color:var(--mut);font-size:14px}
+.status{font-size:15px;font-weight:600}
+.status.err{color:var(--red)}
+@media(max-width:900px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.modes,.res{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:8em minmax(0,1fr) 4.5em}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+
+<!-- ============ თავი: რა არის დავალება ============ -->
+<header class="band top">
+ <div class="wrap">
+  <div class="kick">შესავალი ხელოვნურ ინტელექტში • პრაქტიკული დავალება</div>
+  <h1>AI-ის ისტორიის ქვიზ-საიტი: 30 კითხვიდან საერთო რეიტინგამდე</h1>
+  <p>დღევანდელი პრეზენტაციიდან AI-ით შეადგენ 30 კითხვას, Google AI Studio-ში ააწყობ ქვიზ-საიტს და გამოაქვეყნებ. ნებისმიერი ადამიანი შევა ბმულით, ჩაწერს სახელს, გაივლის ქვიზს და საერთო რეიტინგში გამოჩნდება.</p>
+  <div class="facts"><span>30 კითხვა პრეზენტაციიდან</span><span>რეგისტრაციის გარეშე, საერთო რეიტინგით</span><span>ინსტრუმენტი: Google AI Studio, უფასო</span></div>
+  <div class="modes">
+   <div class="mode"><span class="tag">1</span><b>30 კითხვა</b><small>Playground-ში. prompt-ს შენ წერ.</small></div>
+   <div class="mode"><span class="tag">2</span><b>საიტი</b><small>Build-ში. საიტის აღწერა მზაა.</small></div>
+   <div class="mode"><span class="tag">3</span><b>გამოქვეყნება</b><small>უფასო ბმული .ai.studio-ზე.</small></div>
+   <div class="mode"><span class="tag g">4</span><b>ჩაბარება</b><small>საიტის სქრინი პორტალზე.</small></div>
+  </div>
+ </div>
+</header>
+
+<!-- ============ 1. მომზადება ============ -->
+<section class="band" id="setup">
+ <div class="wrap">
+  <h2>1. მომზადება</h2>
+  <p class="sub">ყველა ნაბიჯს აქვს მინიშნება. თუ რამე ვერ იპოვე, დააჭირე „მინიშნება“-ს.</p>
+  <ol class="steps">
+   <li><span class="n">1</span><div><h3>ჩამოტვირთე პრეზენტაცია</h3>
+    <p><a href="ai-istoria-1943-2026.txt" download>ჩამოტვირთე დღევანდელი ლექციის პრეზენტაციის ტექსტი</a> და შეინახე კომპიუტერზე. კითხვებს მხოლოდ ამ ფაილიდან შეადგენ.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>ფაილი ჩვეულებრივ <span class="k">Downloads</span> საქაღალდეში ინახება.</li>
+     <li>ფაილში ყველა სლაიდის ტექსტია, სლაიდების მიხედვით. მისი გახსნა საჭირო არ არის, მას AI Studio-ში ატვირთავ.</li><li>თუ ბმულზე დაჭერით ფაილი ბრაუზერში გაიხსნა, დააჭირე მარჯვენა ღილაკს → „Save as…“.</li>
+    </ul></details></div></li>
+   <li><span class="n">2</span><div><h3>გახსენი Google AI Studio</h3>
+    <p>შედი <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a>-ზე შენი Google ანგარიშით.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>პირველ შესვლაზე შეიძლება გამოჩნდეს პირობები. მონიშნე თანხმობა და დააჭირე <span class="k">Continue</span>.</li>
+     <li>AI Studio უფასოა და ბარათს არ ითხოვს.</li>
+     <li>მარცხენა მენიუში ორი ადგილი დაგჭირდება: <span class="k">Playground</span> (ჩატი) და <span class="k">Build</span> (აპების აწყობა).</li>
+    </ul></details></div></li>
+  </ol>
+  <div class="warn"><b>თუ შეცდომა გამოჩნდა</b> (მაგ. quota ან 429): დაელოდე ერთ წუთს და თავიდან სცადე. Build-ის აგენტი 5–8 წუთს მუშაობს: ამ დროს ჩანართი არ დახურო.</div>
+ </div>
+</section>
+
+<!-- ============ 2. 30 კითხვა ============ -->
+<section class="band alt" id="s2">
+ <div class="wrap">
+  <h2>2. შეადგინე 30 კითხვა</h2>
+  <p class="sub">Playground-ში ატვირთავ პრეზენტაციას და AI-ს სთხოვ კითხვებს. prompt-ს შენ წერ.</p>
+  <ol class="steps">
+   <li><span class="n">1</span><div><h3>გახსენი ახალი ჩატი</h3>
+    <p>მარცხენა მენიუში დააჭირე <span class="k">Playground</span>-ს. მოდელი არ შეცვალო.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>თუ უკვე სხვა ჩატი გაქვს გახსნილი, ზემოთ დააჭირე <span class="k">+</span>-ს (New chat).</li>
+     <li>ნაგულისხმევი მოდელი (Gemini 3.5 Flash Lite) ამ დავალებისთვის საკმარისია და სწრაფია.</li>
+    </ul></details></div></li>
+   <li><span class="n">2</span><div><h3>ატვირთე პრეზენტაცია</h3>
+    <p>შეტყობინების ველის მარცხნივ დააჭირე <span class="k">⊕</span>-ს → <span class="k">Upload files</span> → აირჩიე ჩამოტვირთული ფაილი (ai-istoria-1943-2026.txt).</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>შეგიძლია ფაილი პირდაპირ ველში გადმოათრიო.</li>
+     <li>ატვირთვის შემდეგ ველის თავზე ფაილის ბარათი გამოჩნდება.</li>
+    </ul></details></div></li>
+   <li><span class="n">3</span><div><h3>დაწერე prompt და გაუშვი</h3>
+    <p>დაწერე prompt ქვემოთ, გადახედე ჩეკლისტს, მერე დააკოპირე, ჩასვი AI Studio-ში და დააჭირე <span class="k">Run</span>-ს.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>prompt-ის ბოლოს ფორმატი ზუსტად მიუთითე: ერთი კითხვა ერთ სტრიქონში, სვეტებით <span class="k">№ | კითხვა | ა | ბ | გ | დ | სწორი</span>.</li>
+     <li>პასუხს დაახლოებით 10–20 წამი სჭირდება.</li>
+    </ul></details></div></li>
+  </ol>
+  <div class="cell"><label for="u_prompt">შენი prompt</label><textarea id="u_prompt" data-s></textarea></div>
+  <div class="check" id="chk_u"></div>
+  <details><summary>მინიშნება: ნიმუში</summary>
+   <p>შეგიძლია ამით დაიწყო და შენებურად შეცვალო:</p>
+   <div class="sample" id="u_sample"></div>
+  </details>
+  <div class="act"><button class="cp main" type="button" id="cpU" data-copy="u">კოპირება: ჩემი prompt</button><span class="note" id="cpUn">ჯერ დაწერე prompt.</span></div>
+
+  <ol class="steps" start="4">
+   <li><span class="n">4</span><div><h3>დააკოპირე პასუხი და ჩასვი აქ</h3>
+    <p>პასუხის ქვეშ დააჭირე კოპირების ხატულას და ჩასვი ქვემოთ (Ctrl+V). შემოწმება ავტომატურად გაკეთდება.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>მაუსით მონიშვნას კოპირების ხატულა ჯობია: ცხრილი უფრო სწორად დაკოპირდება.</li>
+     <li>თუ ეკრანზე ცხრილი შუაში „დაიშალა“, არაუშავს: შემოწმება ჩვეულებრივ სტრიქონებსაც კითხულობს.</li>
+     <li>თუ კითხვა 30-ზე ნაკლებია, სთხოვე AI-ს: „გააგრძელე, დაამატე დარჩენილი კითხვები იგივე ფორმატით“ და ჩასვი სრული სია.</li>
+    </ul></details></div></li>
+  </ol>
+  <div class="cell"><label for="q_txt">ჩასვი 30 კითხვა</label><textarea class="big" id="q_txt" data-s></textarea></div>
+  <div class="ctrl" id="ctrl_q">საკონტროლო წერტილი: კითხვების ჩასმის შემდეგ აქ გამოჩნდება, რამდენი კითხვა იპოვა და ყველაფერი რიგზეა თუ არა.</div>
+  <div class="ctrl" id="ctrl_bal">სწორი პასუხების განაწილება: აქ გამოჩნდება, რამდენჯერ არის სწორი ა, ბ, გ და დ.</div>
+  <div class="res" id="res"></div>
+  <details><summary>მინიშნება: რატომ ვამოწმებთ განაწილებას?</summary><ul>
+   <li>AI ხშირად სწორ პასუხს ერთსა და იმავე ადგილას სვამს, მაგალითად „ბ“-ზე. მოთამაშე ამას სწრაფად შეამჩნევს და ქვიზი ადვილი გახდება.</li>
+   <li>თუ ერთი ასო ძალიან ხშირია, სთხოვე AI-ს: „სწორი პასუხები ა, ბ, გ და დ-ზე თანაბრად გადაანაწილე“. ახალი სია ისევ აქ ჩასვი.</li>
+   <li>სამი შემთხვევითი კითხვა პრეზენტაციასთანაც შეამოწმე: სწორი პასუხი მართლა სწორია?</li>
+  </ul></details>
+ </div>
+</section>
+
+<!-- ============ 3. საიტის აწყობა ============ -->
+<section class="band" id="s3">
+ <div class="wrap">
+  <h2>3. ააწყე ქვიზ-საიტი</h2>
+  <p class="sub">Build რეჟიმში AI თვითონ წერს საიტის კოდს. საიტის აღწერა მზაა, ბოლოში შენი 30 კითხვა ემატება.</p>
+  <div class="q" id="siteText" style="white-space:pre-line;font-weight:400"></div>
+  <div class="act"><button class="cp main" type="button" id="cpSite" data-copy="site">კოპირება: საიტის აღწერა + ჩემი 30 კითხვა</button><span class="note" id="cpSiten">ჯერ ზემოთ ჩასვი 30 კითხვა.</span></div>
+  <ol class="steps">
+   <li><span class="n">1</span><div><h3>გახსენი Build</h3>
+    <p>მარცხენა მენიუში დააჭირე <span class="k">Build</span>-ს. გაიხსნება ველი <span class="k">What do you want to build today?</span></p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>თუ ძველი აპი გაქვს გახსნილი, დააჭირე <span class="k">New app</span>-ს.</li>
+     <li>პირდაპირი მისამართი: <span class="k">aistudio.google.com/apps</span></li>
+    </ul></details></div></li>
+   <li><span class="n">2</span><div><h3>ჩასვი აღწერა და გაგზავნე</h3>
+    <p>ზემოთა ღილაკით დააკოპირე, ჩასვი ველში და დააჭირე ველის მარჯვნივ <span class="k">↑</span> ისარს.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>Enter აქ ახალ ხაზზე გადადის და არ აგზავნის. გაგზავნისთვის ისარი დააჭირე.</li>
+     <li>მარცხნივ აგენტის სამუშაო ჩანს: რა გეგმა შეადგინა და რომელ ნაბიჯზეა.</li>
+    </ul></details></div></li>
+   <li><span class="n">3</span><div><h3>ჩართე მონაცემთა ბაზა (Firestore)</h3>
+    <p>გამოჩნდება ფანჯარა <span class="k">Enable database to save data across devices</span>. დააჭირე <span class="k">Enable Firebase Firestore</span>-ს.</p>
+    <details><summary>მინიშნება: რატომ?</summary><ul>
+     <li>ბაზაში ინახება რეიტინგი. მის გარეშე ყველა მხოლოდ საკუთარ შედეგს დაინახავდა.</li>
+     <li>თუ პირობებზე თანხმობას ითხოვს, დაეთანხმე. ეს უფასოა („Get started at no cost“).</li>
+     <li>თუ ფანჯარა არ გამოჩნდა, აგენტს ჩატში მისწერე: „რეიტინგი შეინახე Firebase Firestore-ში“.</li>
+    </ul></details></div></li>
+   <li><span class="n">4</span><div><h3>დაელოდე და გამოსცადე</h3>
+    <p>აგენტი 5–8 წუთს მუშაობს. როცა მარჯვნივ <span class="k">Preview</span>-ში საიტი გამოჩნდება, ჩაწერე შენი სახელი და ერთხელ გაიარე ქვიზი.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>თუ შეცდომა გამოჩნდა, აგენტს მისწერე: „fix any build issues“, ან ქართულად: „გაასწორე შეცდომები“.</li>
+     <li>თუ რამე არ მოგწონს (ფერი, სათაური, ტექსტი), მისწერე ჩატში და აგენტი შეცვლის.</li>
+     <li>შეამოწმე, რომ კითხვები ქართულადაა და ბოლოს რეიტინგში შენი სახელი ჩანს.</li>
+    </ul></details></div></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ============ 4. გამოქვეყნება ============ -->
+<section class="band alt" id="s4">
+ <div class="wrap">
+  <h2>4. გამოაქვეყნე საიტი</h2>
+  <p class="sub">გამოქვეყნების შემდეგ საიტს საკუთარი ბმული ექნება და ყველა გახსნის, Google-ში შესვლის გარეშე.</p>
+  <ol class="steps">
+   <li><span class="n">1</span><div><h3>დააჭირე Publish-ს</h3>
+    <p>ზედა მარჯვენა კუთხეში დააჭირე <span class="k">Publish</span>-ს. პირველ ეკრანზე (<span class="k">Confirm project and billing</span>) უბრალოდ დააჭირე <span class="k">Continue</span>-ს.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>პროექტი ავტომატურად არის არჩეული: ის Firestore-ის ჩართვისას შეიქმნა.</li>
+     <li>ბარათის შეყვანა საჭირო არ არის.</li>
+    </ul></details></div></li>
+   <li><span class="n">2</span><div><h3>აირჩიე საიტის მისამართი</h3>
+    <p>ეკრანზე <span class="k">Domain and URL</span> ჩაწერე მისამართი, მაგალითად <span class="k">ai-istoria-nino</span>, და დააჭირე <span class="k">Continue with free URL</span>-ს.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>მხოლოდ პატარა ლათინური ასოები, ციფრები და ტირე. სიგრძე 6–63 სიმბოლო.</li>
+     <li>„ai-studio“ და მსგავსი დაცული სიტყვები არ გამოდგება. ყველა პირობის წინ მწვანე ✓ უნდა იყოს.</li>
+     <li>თუ მისამართი დაკავებულია, ბოლოში ციფრი დაამატე, მაგალითად <span class="k">ai-istoria-nino-7</span>.</li>
+     <li><span class="k">Custom domains</span> ფასიანია, ის გამოტოვე.</li>
+    </ul></details></div></li>
+   <li><span class="n">3</span><div><h3>გამოაქვეყნე</h3>
+    <p>ბოლო ეკრანზე (<span class="k">Final touches</span>) დააჭირე <span class="k">Publish your app</span>-ს. დაახლოებით ერთ წუთში გამოჩნდება <span class="k">Status: Ready</span> და შენი ბმული.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>აღწერისა და ლოგოს შეცვლა სავალდებულო არ არის.</li>
+     <li>საიტის გასახსნელად დააჭირე <span class="k">Visit</span>-ს.</li>
+     <li>თუ მოგვიანებით საიტს შეცვლი, ხელახლა გამოსაქვეყნებლად დააჭირე <span class="k">Republish</span>-ს.</li>
+    </ul></details></div></li>
+   <li><span class="n">4</span><div><h3>შეამოწმე, რომ ყველასთვის მუშაობს</h3>
+    <p>ბმული გახსენი ინკოგნიტო ფანჯარაში (<span class="k">Ctrl+Shift+N</span>), ჩაწერე სახელი და გაიარე ქვიზი. რეიტინგში ორივე ჩანაწერი უნდა ჩანდეს.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>ინკოგნიტო ფანჯარაში Google-ში შესული არ ხარ: ასე ხედავს საიტს ნებისმიერი ადამიანი.</li>
+     <li>შეგიძლია ბმული მეზობელსაც გაუგზავნო, რომ მისი სახელიც დაემატოს.</li>
+     <li>თუ რეიტინგი ცარიელია, Build-ის ჩატში მისწერე: „რეიტინგი არ ჩანს, შეამოწმე Firestore“, მერე <span class="k">Republish</span>.</li>
+    </ul></details></div></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ============ 5. ჩაბარება ============ -->
+<section class="band" id="results">
+ <div class="wrap">
+  <h2>5. ჩაბარება</h2>
+  <ol class="steps">
+   <li><span class="n">1</span><div><h3>გადაიღე საიტის სქრინი</h3>
+    <p>გახსენი შენი საიტის რეიტინგი, სადაც შენი სახელი ჩანს, და გადაიღე სქრინი ისე, რომ ზემოთ საიტის მისამართიც ჩანდეს.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>Windows-ზე: <span class="k">Win+Shift+S</span>. Mac-ზე: <span class="k">Cmd+Shift+4</span>.</li>
+    </ul></details></div></li>
+   <li><span class="n">2</span><div><h3>ატვირთე პორტალზე</h3>
+    <p>სქრინი ატვირთე სასწავლო პორტალზე.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>თუ დრო დაგრჩა, Build-ის ჩატში სთხოვე ერთი გაუმჯობესება (მაგ. ტაიმერი, ახსნა ყოველი პასუხის შემდეგ, სხვა დიზაინი) და დააჭირე <span class="k">Republish</span>-ს.</li>
+    </ul></details></div></li>
+  </ol>
+  <div class="act" style="margin-top:20px;display:none">
+   <button class="cp main" id="download" type="button">ჩამოტვირთე PDF</button>
+   <button class="cp" id="reset" type="button">გასუფთავება</button>
+   <span class="status" id="status" role="status" aria-live="polite"></span>
+  </div>
+  <p class="note" id="missing" style="display:none"></p>
+  <p class="note" style="margin-top:16px">ამ გვერდზე ჩაწერილი ტექსტი მხოლოდ შენს ბრაუზერში ინახება და არსად იგზავნება.</p>
+  <p class="note" style="margin-top:28px;font-size:13px">ავტორი: <a href="https://shotamart.github.io/" style="color:inherit">შოთა მარტყოფლიშვილი</a> · Skillwill · <a href="../" style="color:inherit">ყველა დავალება</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.ka" rel="license" style="color:inherit">CC BY 4.0</a></p>
+ </div>
+</section>
+
+<script>
+{
+/* ================= კონფიგურაცია: ყოველ დავალებაზე იცვლება ================= */
+const CFG={
+ KEY:"ai-history-quiz-site-2026-12",
+ PDF_FILE:"AI-ის ისტორიის ქვიზ-საიტი - პრაქტიკული დავალება.pdf",
+ PDF_KICK:"SKILLWILL · AI-ის ისტორიის ქვიზ-საიტი · პრაქტიკული დავალება",
+ PDF_TITLE:"AI-ის ისტორიის ქვიზ-საიტი: 30 კითხვიდან საერთო რეიტინგამდე"
+};
+const DATA="";
+const PROMPTS={
+ site:"შექმენი ქვიზ-საიტი ქართულად, სათაურით „AI-ის ისტორია: ქვიზი“. მოთხოვნები:\n"+
+ "1. შესვლა: მომხმარებელი რეგისტრაციის და Google-ში შესვლის გარეშე წერს მხოლოდ თავის სახელს და იწყებს ქვიზს.\n"+
+ "2. კითხვები: გამოიყენე ზუსტად ქვემოთ მოცემული 30 კითხვა, პასუხები და სწორი ასოები, ტექსტის შეცვლის გარეშე. კითხვების რიგი ყოველ ჯერზე აირიოს.\n"+
+ "3. ერთ ეკრანზე ერთი კითხვა და 4 პასუხი. პასუხის არჩევის შემდეგ ჩანს, სწორია თუ არა, და ღილაკი „შემდეგი“.\n"+
+ "4. ბოლოს ჩანს ქულა (X / 30) და დახარჯული დრო.\n"+
+ "5. საერთო რეიტინგი ინახება სერვერზე (Firebase Firestore): სახელი, ქულა, დრო და თარიღი. ლაგდება ქულით, თანაბარ ქულაზე — დროით. რეიტინგს ხედავს ყველა, ვინც საიტზე შევა, ნებისმიერი კომპიუტერიდან.\n"+
+ "6. მთავარ გვერდზე იყოს ღილაკი „საერთო რეიტინგი“.\n"+
+ "7. საიტი კარგად ჩანდეს ტელეფონზეც.\n"+
+ "8. Gemini-ის ან სხვა AI ფუნქციები საიტში არ დაამატო."
+};
+const SAMPLES={u_sample:"მიმაგრებული პრეზენტაციიდან (AI-ის ისტორია) შეადგინე 30 ქვიზის კითხვა ქართულად. თითო კითხვას 4 სავარაუდო პასუხი (ა, ბ, გ, დ) და მხოლოდ ერთი სწორი. კითხვები აიღე ყველა სლაიდიდან და დაეყრდენი მხოლოდ პრეზენტაციის ფაქტებს. ფორმატი: ერთი კითხვა ერთ სტრიქონში, სვეტებით № | კითხვა | ა | ბ | გ | დ | სწორი. სწორ სვეტში მხოლოდ ასო."};
+const CHECKS={chk_u:[
+ "წერია, რომ კითხვები მიმაგრებული პრეზენტაციიდან აიღოს",
+ "მითითებულია რაოდენობა: 30 კითხვა",
+ "თითო კითხვას 4 პასუხი და მხოლოდ ერთი სწორი",
+ "კითხვები ყველა სლაიდიდან, მხოლოდ პრეზენტაციის ფაქტებით",
+ "ფორმატი: № | კითხვა | ა | ბ | გ | დ | სწორი"
+]};
+const LET=["ა","ბ","გ","დ"];
+function parseQuiz(t){
+ const rows=[],bad=[];
+ const lines=String(t||"").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ for(const line of lines){
+  if(/^\|?\s*:?-{2,}/.test(line))continue;
+  let cells=line.includes("\t")?line.split("\t"):line.includes("|")?line.replace(/^\|/,"").replace(/\|$/,"").split("|"):null;
+  if(!cells)continue;
+  cells=cells.map(c=>c.replace(/\*\*/g,"").trim());
+  while(cells.length&&cells[cells.length-1]==="")cells.pop();
+  if(cells.length&&/^\d{1,3}[.)]?$/.test(cells[0]))cells.shift();
+  if(cells.length&&cells[0]==="")cells.shift();
+  if(cells.length<6){continue}
+  if(cells.some(c=>/^კითხვა$/.test(c))&&/სწორ/.test(cells[cells.length-1]))continue;
+  const ans=cells[cells.length-1];
+  const opts=cells.slice(-5,-1).map(o=>o.replace(/^[აბგდ][).:]\s*/,"").trim());
+  const q=cells.slice(0,cells.length-5).join(" | ").trim();
+  let m=ans.match(/[აბგდ]/);let L=m?m[0]:null;
+  if(!L){const a=ans.match(/^[abcdABCD1-4]/);if(a){L=LET["abcd".indexOf(a[0].toLowerCase())]??LET[+a[0]-1]}}
+  rows.push({q,opts,L,okOpts:opts.length===4&&opts.every(Boolean)&&q.length>0});
+ }
+ return rows;
+}
+function quizStats(){
+ const rows=parseQuiz(v("q_txt"));
+ const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
+ const seen=new Set();let dup=0;for(const r of rows){const k=norm(r.q);if(seen.has(k))dup++;seen.add(k)}
+ const noAns=rows.filter(r=>!r.L).length,badOpts=rows.filter(r=>!r.okOpts).length;
+ const cnt={ა:0,ბ:0,გ:0,დ:0};for(const r of rows)if(r.L)cnt[r.L]++;
+ return {rows,n:rows.length,dup,noAns,badOpts,cnt};
+}
+const COPY={
+ u:()=>v("u_prompt"),
+ site:()=>PROMPTS.site+"\n\n<კითხვები>\n№ | კითხვა | ა | ბ | გ | დ | სწორი\n"+quizStats().rows.map((r,i)=>[i+1,r.q,...r.opts,r.L].join(" | ")).join("\n")+"\n</კითხვები>"
+};
+const ENABLE={cpU:()=>!!v("u_prompt"),cpSite:()=>{const s=quizStats();return s.n===30&&!s.noAns&&!s.badOpts}};
+const CONTROLS={
+ ctrl_q:()=>{if(!v("q_txt"))return null;const s=quizStats();const p=[];
+  if(s.n!==30)p.push(`ვიპოვე ${s.n} კითხვა, უნდა იყოს 30`);
+  if(s.badOpts)p.push(`${s.badOpts} კითხვას 4 პასუხი არ აქვს`);
+  if(s.noAns)p.push(`${s.noAns} კითხვას სწორი ასო (ა/ბ/გ/დ) არ აქვს`);
+  if(s.dup)p.push(`${s.dup} კითხვა მეორდება`);
+  return p.length?{ok:false,text:"✗ "+p.join("; ")+". ნახე მინიშნება ნაბიჯ 4-ში."}:{ok:true,text:"✓ 30 კითხვა, ყველას 4 პასუხი და სწორი ასო აქვს. შეგიძლია საიტი ააწყო."}},
+ ctrl_bal:()=>{if(!v("q_txt"))return null;const s=quizStats();const tot=LET.reduce((a,l)=>a+s.cnt[l],0);if(!tot)return null;
+  const mx=Math.max(...LET.map(l=>s.cnt[l])),mn=Math.min(...LET.map(l=>s.cnt[l]));
+  const top=LET.find(l=>s.cnt[l]===mx);
+  return (mx/tot>0.4||mn/tot<0.1)?{ok:false,text:`✗ სწორი პასუხი ძალიან ხშირად არის „${top}“ (${mx} / ${tot}). სთხოვე AI-ს, სწორი პასუხები თანაბრად გადაანაწილოს.`}:{ok:true,text:"✓ სწორი პასუხები ა, ბ, გ და დ-ზე თანაბრადაა განაწილებული."}}
+};
+const REVEAL=()=>!!v("q_txt");
+function drawResults(rv){
+ const s=rv?quizStats():null;
+ const row=(t,x,max,lab)=>`<div class="row"><span>${esc(t)}</span><div class="bar"><i style="width:${max?Math.min(100,Math.round(100*x/max)):0}%"></i></div><span class="v">${lab}</span></div>`;
+ const tot=s?LET.reduce((a,l)=>a+s.cnt[l],0):0;
+ $("res").innerHTML=`<div class="met"><h3>კითხვების შემოწმება</h3>${row("კითხვები",s?s.n:0,30,s?s.n+" / 30":"—")}${row("4 პასუხით",s?s.n-s.badOpts:0,30,s?(s.n-s.badOpts)+" / "+s.n:"—")}${row("სწორი ასოთი",s?s.n-s.noAns:0,30,s?(s.n-s.noAns)+" / "+s.n:"—")}</div>`+
+  `<div class="met"><h3>რომელი ასოა სწორი</h3>${LET.map(l=>row("„"+l+"“",s?s.cnt[l]:0,tot||1,s?String(s.cnt[l]):"—")).join("")}<p class="note" style="margin-top:8px">იდეალურად თითოეულზე დაახლოებით 7–8 კითხვა მოდის.</p></div>`;
+}
+const PDF_TOP=row=>[row("AI-ის ისტორიის ქვიზ-საიტი",{size:26,weight:700,color:"#a92118"})];
+
+/* ================= ქვემოთ ძრავაა: ჩვეულებრივ არ იცვლება ================= */
+
+const $=id=>document.getElementById(id);
+let S={};try{S=JSON.parse(localStorage.getItem(CFG.KEY)||"{}")}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(CFG.KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const v=id=>($(id)?.value||"").trim();
+
+for(const k in PROMPTS){const el=$(k+"Text");if(el)el.textContent=PROMPTS[k]}
+for(const k in SAMPLES){const el=$(k);if(el)el.textContent=SAMPLES[k]}
+for(const k in CHECKS){const el=$(k);if(el)el.innerHTML=`<b>ჩეკლისტი: გაშვებამდე მონიშნე</b>`+CHECKS[k].map((t,i)=>`<label for="${k}_${i}"><input type="checkbox" id="${k}_${i}" data-s>${esc(t)}</label>`).join("")}
+
+const fields=document.querySelectorAll("[data-s]");
+const val=f=>f.type==="checkbox"?f.checked:f.value;
+for(const f of fields){
+ if(S[f.id]!=null){if(f.type==="checkbox")f.checked=!!S[f.id];else f.value=S[f.id]}
+ const h=()=>{S[f.id]=val(f);save();draw()};
+ f.addEventListener("input",h);f.addEventListener("change",h);
+}
+const msg=$("status");
+const setStatus=(t,err)=>{msg.textContent=t;msg.className="status"+(err?" err":"")};
+async function copyText(text,btn){
+ const o=btn.textContent;
+ try{await navigator.clipboard.writeText(text);btn.textContent="დაკოპირდა ✓"}
+ catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.append(ta);ta.select();
+  try{document.execCommand("copy");btn.textContent="დაკოპირდა ✓"}catch(e2){btn.textContent="ვერ დაკოპირდა: მონიშნე ტექსტი ხელით"}ta.remove()}
+ setTimeout(()=>btn.textContent=o,1600);
+}
+document.querySelectorAll("button[data-copy]").forEach(b=>b.addEventListener("click",()=>{const f=COPY[b.dataset.copy];if(f)copyText(f(),b)}));
+
+function missing(){return [...document.querySelectorAll("[data-req]")].filter(f=>!v(f.id)).map(f=>f.dataset.req)}
+function draw(){
+ for(const id in CONTROLS){const el=$(id);if(!el)continue;if(!el.dataset.empty)el.dataset.empty=el.textContent;const r=CONTROLS[id]();
+  if(!r){el.className="ctrl";el.textContent=el.dataset.empty}else{el.className="ctrl "+(r.ok?"good":"bad");el.textContent=r.text}}
+ for(const id in ENABLE){const b=$(id);if(!b)continue;b.disabled=!ENABLE[id]();const n=$(id+"n");if(n)n.style.display=b.disabled?"":"none"}
+ drawResults(REVEAL());
+ const m=missing();
+ $("download").disabled=!!m.length||busy;
+ $("missing").textContent=m.length?"PDF-ისთვის შეავსე: "+m.join(" • "):"ყველაფერი შევსებულია. შეგიძლია PDF ჩამოტვირთო.";
+}
+
+let armed=false;
+$("reset").addEventListener("click",ev=>{
+ if(!armed){armed=true;ev.target.textContent="დიახ, წაშალე ყველაფერი";setStatus("კიდევ ერთხელ დააჭირე წასაშლელად.");setTimeout(()=>{armed=false;ev.target.textContent="გასუფთავება"},4000);return}
+ armed=false;ev.target.textContent="გასუფთავება";S={};save();for(const f of fields){if(f.type==="checkbox")f.checked=false;else f.value=""}draw();setStatus("ჩანაწერები გასუფთავდა.");
+});
+
+/* ---------- PDF: canvas → JPEG → PDF, ბიბლიოთეკის გარეშე ---------- */
+let busy=false;
+const PX={w:1240,h:1754,left:72,top:170,bottom:80};
+const FONT='"Noto Sans Georgian","Segoe UI",Sylfaen,sans-serif';
+function wrap(ctx,text,width){
+ const out=[];
+ for(const para of String(text).split(/\r?\n/)){
+  let line="";
+  for(const word of para.trim().split(/\s+/)){
+   if(!word)continue;
+   const ext=line?line+" "+word:word;
+   if(ctx.measureText(ext).width<=width){line=ext;continue}
+   if(line)out.push(line);
+   line="";
+   for(const ch of word){if(line&&ctx.measureText(line+ch).width>width){out.push(line);line=""}line+=ch}
+  }
+  out.push(line);
+ }
+ return out;
+}
+async function buildPages(){
+ const canvas=document.createElement("canvas");canvas.width=PX.w;canvas.height=PX.h;
+ const ctx=canvas.getContext("2d",{alpha:false});
+ const W=PX.w-2*PX.left;
+ const blocks=[];
+ const row=(text,o={})=>({text,size:o.size||22,weight:o.weight||400,color:o.color||"#111827",gap:o.gap||0,indent:o.indent||0});
+ const para=(text,o={})=>{ctx.font=(o.weight||400)+" "+(o.size||22)+"px "+FONT;return wrap(ctx,text,W-(o.indent||0)).map(l=>row(l,o))};
+ const head=t=>row(t,{size:26,weight:700,color:"#a92118",gap:12});
+ for(const r of PDF_TOP(row))blocks.push([r]);
+ for(const el of document.querySelectorAll("[data-pdf]")){
+  blocks.push([row("",{size:8})]);
+  if(el.classList.contains("check")){
+   const boxes=el.querySelectorAll("input[type=checkbox]");
+   blocks.push([row(el.dataset.pdf+": "+[...boxes].filter(b=>b.checked).length+" / "+boxes.length+" პუნქტი მონიშნულია",{size:19,color:"#475569",indent:24})]);
+   continue;
+  }
+  blocks.push([head(el.dataset.pdf)]);
+  for(const r of para(v(el.id)||"—",{size:+(el.dataset.pdfSize||20),indent:24}))blocks.push([r]);
+ }
+ const lineH=r=>Math.round(r.size*1.55)+r.gap;
+ const cap=PX.h-PX.top-PX.bottom;
+ const pages=[];let cur=[],used=0;
+ for(const bk of blocks){
+  const h=bk.reduce((s,r)=>s+lineH(r),0);
+  if(used+h>cap&&cur.length){pages.push(cur);cur=[];used=0}
+  for(const r of bk){if(used+lineH(r)>cap){pages.push(cur);cur=[];used=0}cur.push(r);used+=lineH(r)}
+ }
+ if(cur.length)pages.push(cur);
+ const jpegs=[];
+ for(let pg=0;pg<pages.length;pg++){
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,PX.w,PX.h);
+  ctx.fillStyle="#bf281e";ctx.fillRect(PX.left,50,7,72);
+  ctx.font="700 20px "+FONT;ctx.fillText(CFG.PDF_KICK,PX.left+20,77,W-20);
+  ctx.fillStyle="#111827";ctx.font="700 30px "+FONT;
+  ctx.fillText(CFG.PDF_TITLE,PX.left+20,118,W-20);
+  let y=PX.top;
+  for(const r of pages[pg]){
+   y+=r.gap;
+   ctx.fillStyle=r.color;ctx.font=r.weight+" "+r.size+"px "+FONT;
+   ctx.fillText(r.text,PX.left+r.indent,y+r.size,W-r.indent);
+   y+=Math.round(r.size*1.55);
+  }
+  ctx.fillStyle="#475569";ctx.font="18px "+FONT;
+  ctx.fillText("გვერდი "+(pg+1)+" / "+pages.length,PX.left,PX.h-36);
+  const blob=await new Promise((res,rej)=>canvas.toBlob(x=>x?res(x):rej(new Error("jpeg")),"image/jpeg",0.93));
+  jpegs.push(new Uint8Array(await blob.arrayBuffer()));
+ }
+ return jpegs;
+}
+function makePdf(jpegs){
+ const enc=new TextEncoder();const parts=[];const offsets=[0];let pos=0;
+ const add=p=>{const b=typeof p==="string"?enc.encode(p):p;parts.push(b);pos+=b.length};
+ const obj=(id,content)=>{offsets[id]=pos;add(id+" 0 obj\n");for(const c of content)add(c);add("\nendobj\n")};
+ add("%PDF-1.4\n");
+ obj(1,["<< /Type /Catalog /Pages 2 0 R >>"]);
+ obj(2,["<< /Type /Pages /Count "+jpegs.length+" /Kids ["+jpegs.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"] >>"]);
+ const paint="q 595.28 0 0 841.89 0 0 cm /PageImage Do Q\n";
+ jpegs.forEach((j,i)=>{
+  const id=3+3*i;
+  obj(id,["<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /PageImage "+(id+1)+" 0 R >> >> /Contents "+(id+2)+" 0 R >>"]);
+  obj(id+1,["<< /Type /XObject /Subtype /Image /Width "+PX.w+" /Height "+PX.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+j.length+" >>\nstream\n",j,"\nendstream"]);
+  obj(id+2,["<< /Length "+paint.length+" >>\nstream\n"+paint+"endstream"]);
+ });
+ const xref=pos;
+ add("xref\n0 "+offsets.length+"\n0000000000 65535 f \n");
+ for(const o of offsets.slice(1))add(String(o).padStart(10,"0")+" 00000 n \n");
+ add("trailer\n<< /Size "+offsets.length+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
+ return new Blob(parts,{type:"application/pdf"});
+}
+$("download").addEventListener("click",async()=>{
+ if(busy||missing().length)return;
+ busy=true;draw();setStatus("PDF მზადდება…");
+ try{
+  await Promise.race([Promise.all([document.fonts?.load("700 24px 'Noto Sans Georgian'"),document.fonts?.load("400 24px 'Noto Sans Georgian'")]),new Promise(r=>setTimeout(r,1500))]);
+  const url=URL.createObjectURL(makePdf(await buildPages()));
+  const a=document.createElement("a");a.href=url;a.download=CFG.PDF_FILE;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  setStatus("PDF მზადაა. ატვირთე სასწავლო პორტალზე.");
+ }catch(e){setStatus("PDF ვერ შეიქმნა. ისევ სცადე.",true)}
+ finally{busy=false;draw()}
+});
+draw();
+}
+</script>
+</body>
+</html>
