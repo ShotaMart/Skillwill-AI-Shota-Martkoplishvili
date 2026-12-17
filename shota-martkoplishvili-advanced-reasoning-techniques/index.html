@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced reasoning: 6 ტექნიკა, ხარისხი და ტოკენები — პრაქტიკული დავალება</title>
+<meta name="description" content="სტუდენტი საკონდიტროს კვირის მონაცემებზე ექვს ტექნიკას ცდის (plan-and-solve, least-to-most, self-consistency, chain-of-verification, self-refine, tree of thoughts) Google AI Studio-ში და ადარებს ხარისხს და ტოკენებს. ავტორი: შოთა მარტყოფლიშვილი.">
+<meta name="author" content="შოთა მარტყოფლიშვილი (Shota Martkoplishvili)">
+<link rel="canonical" href="https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-advanced-reasoning-techniques/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shota Martkoplishvili">
+<meta property="og:title" content="Advanced reasoning: 6 ტექნიკა, ხარისხი და ტოკენები — პრაქტიკული დავალება">
+<meta property="og:description" content="სტუდენტი საკონდიტროს კვირის მონაცემებზე ექვს ტექნიკას ცდის (plan-and-solve, least-to-most, self-consistency, chain-of-verification, self-refine, tree of thoughts) Google AI Studio-ში და ადარებს ხარისხს და ტოკენებს. ავტორი: შოთა მარტყოფლიშვილი.">
+<meta property="og:url" content="https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-advanced-reasoning-techniques/">
+<meta property="og:image" content="https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/assets/og.png">
+<meta property="og:locale" content="ka_GE">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "@id": "https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-advanced-reasoning-techniques/#resource",
+ "url": "https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-advanced-reasoning-techniques/",
+ "name": "ექვსი ტექნიკა, ერთი საკონდიტრო: რომელი ღირს თავის ფასად?",
+ "headline": "Advanced reasoning: 6 ტექნიკა, ხარისხი და ტოკენები — პრაქტიკული დავალება",
+ "description": "სტუდენტი საკონდიტროს კვირის მონაცემებზე ექვს ტექნიკას ცდის (plan-and-solve, least-to-most, self-consistency, chain-of-verification, self-refine, tree of thoughts) Google AI Studio-ში და ადარებს ხარისხს და ტოკენებს. ავტორი: შოთა მარტყოფლიშვილი.",
+ "inLanguage": "ka",
+ "learningResourceType": "პრაქტიკული დავალება",
+ "educationalLevel": "დამწყები",
+ "teaches": [
+  "self-consistency",
+  "least-to-most",
+  "plan-and-solve",
+  "tree of thoughts",
+  "chain-of-verification",
+  "self-refine"
+ ],
+ "keywords": "advanced reasoning, self-consistency, least-to-most, plan-and-solve, tree of thoughts, chain-of-verification, self-refine, prompt ინჟინერია, Google AI Studio",
+ "isAccessibleForFree": true,
+ "datePublished": "2026-12-17",
+ "dateModified": "2026-12-17",
+ "image": "https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/assets/og.png",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "isPartOf": {
+  "@id": "https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/#page"
+ },
+ "about": "Prompt ინჟინერია, დიალოგური დიზაინი და უსაფრთხოების კონტროლის მექანიზმი",
+ "author": {
+  "@type": "Person",
+  "@id": "https://shotamart.github.io/#person",
+  "name": "Shota Martkoplishvili",
+  "alternateName": "შოთა მარტყოფლიშვილი",
+  "url": "https://shotamart.github.io/"
+ },
+ "provider": {
+  "@type": "EducationalOrganization",
+  "name": "Skillwill",
+  "url": "https://skillwill.edu.ge/"
+ }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f141c);--ink:light-dark(#111827,#eef1f5);--body:light-dark(#4b5563,#b6bfcb);--mut:light-dark(#6b7280,#8a95a5);
+--red:light-dark(#d52b1e,#ff5a4c);--redf:light-dark(#fef2f2,#2a1513);--redl:light-dark(#fecaca,#6b2620);
+--ok:light-dark(#17633f,#4ade80);--okf:light-dark(#ecfdf3,#0f2a1c);
+--card:light-dark(#f8fafc,#161d27);--line:light-dark(#e2e8f0,#2a3443);--navy:#0f172a;--field:light-dark(#ffffff,#0f141c)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Georgian","Segoe UI",Sylfaen,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
+.alt{background:var(--card)}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(23px,3vw,31px);line-height:1.15;margin:0 0 8px;font-weight:800}
+h3{font-size:19px;margin:0 0 4px;font-weight:800}
+p{margin:0 0 10px;max-width:72ch}
+a{color:var(--red)}
+.top{background:var(--navy);color:#fff}
+.top p{color:#cbd5e1;font-size:17px}
+.kick{color:#fca5a5;font-weight:600;font-size:15px;margin-bottom:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.facts span{border:1px solid #334155;border-radius:999px;padding:6px 14px;font-size:15px;color:#e2e8f0}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.mode{background:#111c33;border:1.5px solid #334155;border-radius:16px;padding:16px 18px}
+.mode b{display:block;font-size:18px;color:#fff}
+.tag{display:inline-block;background:#d52b1e;color:#fff;font-weight:800;border-radius:8px;padding:0 10px;margin-bottom:8px}
+.tag.g{background:#475569}
+.mode small{display:block;color:#cbd5e1;font-size:15px;line-height:1.5}
+.sub{color:var(--body)}
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.steps>li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.alt .steps>li{background:var(--field)}
+.n{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--red);font-weight:600;font-size:15px;min-height:30px}
+details p,details ul,details ol{color:var(--body);font-size:15px;margin:6px 0 0}
+details ul,details ol{padding-left:20px}
+details li{margin:3px 0}
+.k{font-weight:600;color:var(--ink)}
+.warn{background:var(--redf);border:1px solid var(--redl);border-radius:14px;padding:14px 16px;margin-top:16px}
+.q{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:600}
+.sample{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:6px;color:var(--ink);font-size:15px}
+.msgs{max-height:360px;overflow:auto;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 46px;margin:10px 0 0;font-size:15px}
+.msgs li{margin:3px 0}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.cp{font:inherit;font-size:14px;font-weight:600;background:none;border:1.5px solid var(--red);color:var(--red);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.cp:disabled{opacity:.45;cursor:not-allowed}
+.main{background:var(--red);color:#fff;border-color:var(--red)}
+.cp:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cell label{display:block;font-size:14px;color:var(--mut);margin-top:10px}
+input,textarea{font:inherit;font-size:16px;width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--red)}
+textarea{min-height:86px;resize:vertical}
+textarea.big{min-height:160px;font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;margin-top:10px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.nums label{font-size:14px;color:var(--mut);display:block}
+.nums .wide{grid-column:span 2}
+.check{display:grid;gap:6px;margin-top:10px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.check label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;font-size:15px}
+.ctrl{margin-top:10px;border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--field);color:var(--mut)}
+.ctrl.good{background:var(--okf);color:var(--ok);border-color:transparent}
+.ctrl.bad{background:var(--redf);color:var(--red);border-color:var(--redl)}
+.key{background:var(--okf);border-radius:10px;padding:8px 12px;margin-top:6px;color:var(--ok);font-weight:600;font-size:15px}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+.cmp th{color:var(--mut);font-weight:600;font-size:14px}
+.cmp td.y{color:var(--ok);font-weight:600}
+.cmp td.x{color:var(--red);font-weight:600}
+.cmp td.r{color:var(--ok);font-weight:800}
+.tablewrap{overflow-x:auto}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.met{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:grid;grid-template-columns:12em minmax(0,1fr) 5.5em;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:7px}
+.row .v{text-align:right;font-weight:600}
+.concl{display:grid;gap:12px;margin-top:16px}
+.concl label{font-weight:600}
+.note{color:var(--mut);font-size:14px}
+.status{font-size:15px;font-weight:600}
+.status.err{color:var(--red)}
+@media(max-width:900px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.modes,.res{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:8em minmax(0,1fr) 4.5em}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+
+<!-- ============ თავი ============ -->
+<header class="band top">
+ <div class="wrap">
+  <div class="kick">Prompt ინჟინერია • პრაქტიკული დავალება</div>
+  <h1>ექვსი ტექნიკა, ერთი საკონდიტრო: რომელი ღირს თავის ფასად?</h1>
+  <p>საკონდიტრო „ვანილის“ ერთი კვირის მონაცემებზე ექვს ამოცანას ორნაირად გაუშვებ: ჯერ ჩვეულებრივად, მერე ტექნიკით, რომლის ნაწილსაც თავად დაწერ. ჩაწერ, სწორია თუ არა პასუხი და რამდენი ტოკენი დაიხარჯა. ბოლოს ცხრილი აჩვენებს, რომელი ტექნიკა ღირს თავის ფასად.</p>
+  <div class="facts"><span>6 პროდუქტი × 7 დღე + 4 წესი</span><span>6 ტექნიკა</span><span>Google AI Studio, Gemini 3.5 Flash Lite (უფასო)</span></div>
+  <div class="modes">
+   <div class="mode"><span class="tag g">0</span><b>მონაცემები</b><small>„ვანილის“ კვირა. ღილაკი თავად ამატებს.</small></div>
+   <div class="mode"><span class="tag g">A</span><b>ჩვეულებრივი prompt</b><small>მოკლე პასუხი. მზაა.</small></div>
+   <div class="mode"><span class="tag">B</span><b>ტექნიკით</b><small>ტექნიკის ნაწილს შენ წერ.</small></div>
+   <div class="mode"><span class="tag">✓</span><b>შედარება</b><small>ხარისხი, ტოკენები, ფასი ×.</small></div>
+  </div>
+ </div>
+</header>
+
+<!-- ============ 1. მომზადება ============ -->
+<section class="band" id="setup">
+ <div class="wrap">
+  <h2>1. მომზადება AI Studio-ში</h2>
+  <p class="sub">ყველა ნაბიჯს აქვს მინიშნება. თუ რამე ვერ იპოვე, დააჭირე „მინიშნება“-ს.</p>
+  <ol class="steps">
+   <li><span class="n">1</span><div><h3>გახსენი AI Studio</h3>
+    <p>შედი <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a>-ზე შენი Google ანგარიშით. მარცხენა მენიუში აირჩიე <span class="k">Playground</span>.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>გადახდა ან ბარათი არ სჭირდება. API key-ის შექმნა საჭირო არ არის.</li>
+     <li>ეკრანი სამ ნაწილადაა: მარცხნივ მენიუ, შუაში ჩატი, მარჯვნივ <span class="k">Run settings</span> (პარამეტრები).</li>
+     <li>თუ Run settings არ ჩანს, ბრაუზერის ფანჯარა გააფართოვე ან ზედა მარჯვენა კუთხეში პარამეტრების ხატულას დააჭირე.</li>
+    </ul></details></div></li>
+   <li><span class="n">2</span><div><h3>აირჩიე მოდელი: Gemini 3.5 Flash Lite</h3>
+    <p>Run settings-ის თავში დააჭირე მოდელის ბარათს. საძიებო ველში ჩაწერე <span class="k">Flash Lite</span> და აირჩიე <span class="k">Gemini 3.5 Flash Lite</span>.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>ფრთხილად: სიაში არის <span class="k">Gemini 3.1 Flash Lite</span>-იც. ჩვენ 3.5 გვჭირდება.</li>
+     <li>მთელი დავალება ერთ მოდელზე უნდა გაკეთდეს, თორემ ტექნიკებს ვერ შევადარებთ.</li>
+    </ul></details></div></li>
+   <li><span class="n">3</span><div><h3>შეამოწმე Thinking level: Minimal</h3>
+    <p>იმავე პანელში, მოდელის ქვემოთ, <span class="k">Thinking level</span>-ზე უნდა ეწეროს <span class="k">Minimal</span>.</p>
+    <details><summary>მინიშნება: რატომ Minimal?</summary><ul>
+     <li>Minimal-ზე მოდელი თითქმის „არ ფიქრობს“. ასე კარგად ჩანს, რას მატებს თითო ტექნიკა.</li>
+     <li>თუ სხვა წერია, ჩამოშალე სია და აირჩიე Minimal.</li>
+    </ul></details></div></li>
+   <li><span class="n">4</span><div><h3>გამორთე Google Search</h3>
+    <p>Run settings-ში, <span class="k">Tools</span>-ის ქვეშ, გამორთე <span class="k">Grounding with Google Search</span>.</p>
+    <details><summary>მინიშნება: რატომ?</summary><ul>
+     <li>„ვანილი“ გამოგონილი საკონდიტროა. მოდელმა მხოლოდ ჩვენი ცხრილით უნდა იმუშაოს.</li>
+     <li>გამორთული ჩამრთველი ნაცრისფერია, ჩართული ფერადი.</li>
+    </ul></details></div></li>
+   <li><span class="n">5</span><div><h3>ყოველი გაშვება ახალ ჩატში</h3>
+    <p>ყოველი A და B გაშვების წინ დააჭირე <span class="k">New chat</span>-ს (ჩატის თავზე, „+“ ნიშანი). გამონაკლისი იქ წერია, სადაც ნაბიჯი „იმავე ჩატში“ გრძელდება.</p>
+    <details><summary>მინიშნება: რა ფანჯრები გამოჩნდება?</summary><ul>
+     <li>პირველად შეიძლება გამოჩნდეს კითხვა ჩატების Google Drive-ში შენახვაზე. აირჩიე <span class="k">Cancel and use Temporary chat</span>.</li>
+     <li>შემდეგ ჯერზე გამოჩნდება „Create a new chat“. დააჭირე <span class="k">Discard and continue</span>: წინა ჩატი წაიშლება, ეს ნორმალურია.</li>
+     <li>ახალი ჩატის შემდეგ თვალი გადაავლე Run settings-ს: მოდელი, Minimal და გამორთული Search იგივე უნდა იყოს.</li>
+    </ul></details></div></li>
+   <li><span class="n">6</span><div><h3>სად ნახო ტოკენები</h3>
+    <p>ჩატის სათაურის ქვემოთ წერია, მაგალითად, <span class="k">616 tokens</span>. პასუხის დასრულების შემდეგ ეს რიცხვი ჩაწერე ტოკენების ველში.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>რიცხვი მთელი ჩატის ტოკენებია: შენი prompt + მოდელის ყველა პასუხი. ამიტომ მრავალბიჯიან ჩატში ჩაწერე ბოლო რიცხვი, როცა ჩატი დასრულდა.</li>
+     <li>მაუსის მიტანისას ჩანს დეტალები: Input tokens, Output tokens და სავარაუდო ფასი (Cost Estimation).</li>
+     <li>მძიმე შეგიძლია დატოვო: „3,366“ და „3366“ ერთნაირად ჩაითვლება.</li>
+    </ul></details></div></li>
+   <li><span class="n">7</span><div><h3>კოპირება → ჩასმა → Run → შედეგი აქ</h3>
+    <p>prompt-ს ამ გვერდის ღილაკით დააკოპირებ, ჩატში ჩასვამ (Ctrl+V) და დააჭერ <span class="k">Run</span>-ს ან Ctrl+Enter-ს. შედეგს ამ გვერდზე ჩაწერ.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>ღილაკი მონაცემების ცხრილს თავად ამატებს prompt-ში. ხელით გადატანა არ გჭირდება.</li>
+     <li>მოდელის გრძელი პასუხის დასაკოპირებლად მიიტანე მაუსი პასუხთან და დააჭირე სამ წერტილს (⋮) → <span class="k">Copy as text</span>.</li>
+    </ul></details></div></li>
+  </ol>
+  <details style="margin-top:16px"><summary>ნახე „ვანილის“ მონაცემები</summary>
+   <p>ეს ცხრილი ყველა prompt-ში ავტომატურად ჩაჯდება. წესებს ყურადღებით გადახედე: მოდელი ყველაზე ხშირად სწორედ მათზე ცდება.</p>
+   <div class="tablewrap"><table class="cmp" id="dataTable"></table></div>
+   <ol id="rulesList" style="color:var(--body);font-size:15px"></ol>
+  </details>
+  <div class="warn"><b>თუ შეცდომა გამოჩნდა</b> (მაგ. quota ან 429): უფასო ვერსიაში წუთში გაშვებების რაოდენობა შეზღუდულია. დაელოდე ერთ წუთს და თავიდან სცადე. პრომპტებში პირადი მონაცემები არ ჩასვა.</div>
+ </div>
+</section>
+
+<!-- ============ 2. Plan-and-solve ============ -->
+<section class="band alt" id="t1">
+ <div class="wrap">
+  <h2>2. Plan-and-solve: ჯერ გეგმა, მერე ამოხსნა</h2>
+  <div class="q">კითხვა: რომელ დღეს იყო ყველაზე დიდი შემოსავალი და რამდენი ლარით აღემატება ის ყველაზე მცირე შემოსავლის დღეს?</div>
+  <h3 style="margin-top:18px">A. ჩვეულებრივი prompt</h3>
+  <div class="act"><button class="cp" type="button" data-copy="t1a">კოპირება: მონაცემები + კითხვა + „მხოლოდ საბოლოო პასუხი“</button></div>
+  <div class="nums">
+   <div class="wide"><label for="t1_a_day">დღე</label><input id="t1_a_day" data-s data-req="ამოცანა 1, A: დღე"></div>
+   <div><label for="t1_a_num">სხვაობა (₾)</label><input id="t1_a_num" inputmode="decimal" data-s data-req="ამოცანა 1, A: სხვაობა"></div>
+   <div><label for="t1_a_tok">ტოკენები</label><input id="t1_a_tok" inputmode="numeric" data-s data-req="ამოცანა 1, A: ტოკენები"></div>
+  </div>
+  <div class="ctrl" id="t1ca">შეამოწმებ, როცა ორივე ველს შეავსებ.</div>
+  <h3 style="margin-top:22px">B. Plan-and-solve: დაწერე დამატება</h3>
+  <p class="sub">დაწერე ერთი-ორი წინადადება, რომელიც კითხვის ბოლოს მიემატება და მოდელს ჯერ გეგმას დააწერინებს.</p>
+  <div class="cell"><label for="t1_u">შენი დამატება</label><textarea id="t1_u" data-s data-req="ამოცანა 1: ჩემი დამატება" data-pdf="ამოცანა 1, Plan-and-solve: ჩემი დამატება"></textarea></div>
+  <div class="check" id="chk_t1"></div>
+  <details><summary>მინიშნება: ნიმუში</summary><p>სლაიდზე ნანახი ვერსია. შეგიძლია შენებურად შეცვალო:</p><div class="sample" id="s_t1"></div></details>
+  <div class="act"><button class="cp main" type="button" id="cpT1" data-copy="t1b">კოპირება: მონაცემები + კითხვა + ჩემი დამატება</button><span class="note" id="cpT1n">ჯერ დაწერე დამატება.</span></div>
+  <div class="nums">
+   <div class="wide"><label for="t1_b_day">დღე</label><input id="t1_b_day" data-s data-req="ამოცანა 1, B: დღე"></div>
+   <div><label for="t1_b_num">სხვაობა (₾)</label><input id="t1_b_num" inputmode="decimal" data-s data-req="ამოცანა 1, B: სხვაობა"></div>
+   <div><label for="t1_b_tok">ტოკენები</label><input id="t1_b_tok" inputmode="numeric" data-s data-req="ამოცანა 1, B: ტოკენები"></div>
+  </div>
+  <div class="ctrl" id="t1cb">შეამოწმებ, როცა ორივე ველს შეავსებ.</div>
+ </div>
+</section>
+
+<!-- ============ 3. Least-to-most ============ -->
+<section class="band" id="t2">
+ <div class="wrap">
+  <h2>3. Least-to-most: მარტივიდან რთულისკენ</h2>
+  <div class="q">კითხვა: რამდენია „ვანილის“ კვირის წმინდა მოგება?</div>
+  <h3 style="margin-top:18px">A. ჩვეულებრივი prompt</h3>
+  <div class="act"><button class="cp" type="button" data-copy="t2a">კოპირება: მონაცემები + კითხვა + „მხოლოდ საბოლოო პასუხი“</button></div>
+  <div class="nums">
+   <div class="wide"><label for="t2_a_num">მოგება (₾)</label><input id="t2_a_num" inputmode="decimal" data-s data-req="ამოცანა 2, A: მოგება"></div>
+   <div class="wide"><label for="t2_a_tok">ტოკენები</label><input id="t2_a_tok" inputmode="numeric" data-s data-req="ამოცანა 2, A: ტოკენები"></div>
+  </div>
+  <div class="ctrl" id="t2ca">შეამოწმებ, როცა მოგებას ჩაწერ.</div>
+  <h3 style="margin-top:22px">B. Least-to-most: ორი ნაბიჯი ერთ ჩატში</h3>
+  <p class="sub"><b>ნაბიჯი 1.</b> დაწერე ინსტრუქცია, რომელიც მოდელს ამოცანას ქვეკითხვებად დაშლევინებს, ოღონდ ჯერ ამოხსნის გარეშე.</p>
+  <div class="cell"><label for="t2_u">შენი ინსტრუქცია (ნაბიჯი 1)</label><textarea id="t2_u" data-s data-req="ამოცანა 2: ჩემი ინსტრუქცია" data-pdf="ამოცანა 2, Least-to-most: ჩემი ინსტრუქცია"></textarea></div>
+  <div class="check" id="chk_t2"></div>
+  <details><summary>მინიშნება: ნიმუში</summary><div class="sample" id="s_t2"></div></details>
+  <div class="act"><button class="cp main" type="button" id="cpT2" data-copy="t2b">კოპირება: მონაცემები + ამოცანა + ჩემი ინსტრუქცია</button><span class="note" id="cpT2n">ჯერ დაწერე ინსტრუქცია.</span></div>
+  <p class="sub" style="margin-top:14px"><b>ნაბიჯი 2.</b> ახალი ჩატი <b>არ</b> გახსნა. იმავე ჩატში გაუშვი ეს:</p>
+  <div class="q" id="t2b2Text"></div>
+  <div class="act"><button class="cp" type="button" data-copy="t2b2">კოპირება: ნაბიჯი 2</button></div>
+  <details><summary>მინიშნება: რატომ იმავე ჩატში?</summary><ul>
+   <li>მოდელმა ქვეკითხვები უნდა დაინახოს და თანმიმდევრობით უპასუხოს. ახალ ჩატში ისინი აღარ ექნებოდა.</li>
+   <li>ტოკენები ჩაწერე ნაბიჯი 2-ის შემდეგ: ზედა რიცხვი ორივე ნაბიჯს ერთად ითვლის.</li>
+  </ul></details>
+  <div class="nums">
+   <div class="wide"><label for="t2_b_num">მოგება (₾)</label><input id="t2_b_num" inputmode="decimal" data-s data-req="ამოცანა 2, B: მოგება"></div>
+   <div class="wide"><label for="t2_b_tok">ტოკენები (ჩატის ბოლოს)</label><input id="t2_b_tok" inputmode="numeric" data-s data-req="ამოცანა 2, B: ტოკენები"></div>
+  </div>
+  <div class="ctrl" id="t2cb">შეამოწმებ, როცა მოგებას ჩაწერ.</div>
+ </div>
+</section>
+
+<!-- ============ 4. Self-consistency ============ -->
+<section class="band alt" id="t3">
+ <div class="wrap">
+  <h2>4. Self-consistency: სამი პასუხი და ხმის მიცემა</h2>
+  <div class="q">კითხვა: ოთხშაბათს რამდენი ლარი შემოიტანა კრუასანმა?</div>
+  <p class="sub">ორივე ვარიანტს 3-ჯერ გაუშვებ, ყოველ ჯერზე ახალ ჩატში. გვერდი თავად დაითვლის, რომელი პასუხი მოვიდა ყველაზე ხშირად.</p>
+  <h3 style="margin-top:18px">A. მოკლე პასუხი, 3 გაშვება</h3>
+  <div class="act"><button class="cp" type="button" data-copy="t3a">კოპირება: მონაცემები + კითხვა + „მხოლოდ საბოლოო პასუხი“</button></div>
+  <div class="nums">
+   <div><label for="t3_a1">პასუხი 1 (₾)</label><input id="t3_a1" inputmode="decimal" data-s data-req="ამოცანა 3, A: პასუხი 1"></div>
+   <div><label for="t3_a2">პასუხი 2 (₾)</label><input id="t3_a2" inputmode="decimal" data-s data-req="ამოცანა 3, A: პასუხი 2"></div>
+   <div><label for="t3_a3">პასუხი 3 (₾)</label><input id="t3_a3" inputmode="decimal" data-s data-req="ამოცანა 3, A: პასუხი 3"></div>
+   <div><label for="t3_at">ტოკენები ერთ გაშვებაზე</label><input id="t3_at" inputmode="numeric" data-s data-req="ამოცანა 3, A: ტოკენები"></div>
+  </div>
+  <div class="ctrl" id="t3ca">უმრავლესობა გამოჩნდება, როცა სამივე პასუხს ჩაწერ.</div>
+  <h3 style="margin-top:22px">B. მსჯელობით, 3 გაშვება: დაწერე დამატება</h3>
+  <p class="sub">Self-consistency-ში ხმას აძლევენ არა გამოცნობილ რიცხვებს, არამედ მსჯელობის შედეგებს. დაწერე დამატება, რომელიც მოდელს აფიქრებს და ბოლოს ცალკე სტრიქონზე პასუხს დააწერინებს.</p>
+  <div class="cell"><label for="t3_u">შენი დამატება</label><textarea id="t3_u" data-s data-req="ამოცანა 3: ჩემი დამატება" data-pdf="ამოცანა 3, Self-consistency: ჩემი დამატება"></textarea></div>
+  <div class="check" id="chk_t3"></div>
+  <details><summary>მინიშნება: ნიმუში</summary><div class="sample" id="s_t3"></div></details>
+  <div class="act"><button class="cp main" type="button" id="cpT3" data-copy="t3b">კოპირება: მონაცემები + კითხვა + ჩემი დამატება</button><span class="note" id="cpT3n">ჯერ დაწერე დამატება.</span></div>
+  <div class="nums">
+   <div><label for="t3_b1">პასუხი 1 (₾)</label><input id="t3_b1" inputmode="decimal" data-s data-req="ამოცანა 3, B: პასუხი 1"></div>
+   <div><label for="t3_b2">პასუხი 2 (₾)</label><input id="t3_b2" inputmode="decimal" data-s data-req="ამოცანა 3, B: პასუხი 2"></div>
+   <div><label for="t3_b3">პასუხი 3 (₾)</label><input id="t3_b3" inputmode="decimal" data-s data-req="ამოცანა 3, B: პასუხი 3"></div>
+   <div><label for="t3_bt">ტოკენები ერთ გაშვებაზე</label><input id="t3_bt" inputmode="numeric" data-s data-req="ამოცანა 3, B: ტოკენები"></div>
+  </div>
+  <details><summary>მინიშნება: ტოკენები</summary><ul><li>სამი გაშვებიდან რომელიმე ერთის რიცხვი ჩაწერე. გვერდი თავად გაამრავლებს 3-ზე.</li></ul></details>
+  <div class="ctrl" id="t3cb">უმრავლესობა გამოჩნდება, როცა სამივე პასუხს ჩაწერ.</div>
+ </div>
+</section>
+
+<!-- ============ 5. Chain-of-verification ============ -->
+<section class="band" id="t4">
+ <div class="wrap">
+  <h2>5. Chain-of-verification: ანგარიში და შემოწმება</h2>
+  <p class="sub">მოდელი მეპატრონისთვის 5-პუნქტიან ანგარიშს დაწერს, მერე თავის რიცხვებს შეამოწმებს. სამ ჩატს გამოიყენებ: A, B და C.</p>
+  <ol class="steps">
+   <li><span class="n">1</span><div><h3>ჩატი A: დრაფტი</h3>
+    <p>New chat → კოპირება → Run. ანგარიში აქ ჩასვი და ტოკენები ჩაწერე.</p>
+    <div class="act"><button class="cp" type="button" data-copy="t4a">კოპირება: მონაცემები + ანგარიშის მოთხოვნა</button></div>
+    <div class="cell"><label for="t4_rep">ანგარიში (დრაფტი)</label><textarea class="big" id="t4_rep" data-s data-req="ამოცანა 4: დრაფტი"></textarea></div>
+    <div class="nums"><div class="wide"><label for="t4_tok1">ტოკენები დრაფტის შემდეგ</label><input id="t4_tok1" inputmode="numeric" data-s data-req="ამოცანა 4: ტოკენები დრაფტის შემდეგ"></div></div>
+   </div></li>
+   <li><span class="n">2</span><div><h3>იმავე ჩატ A-ში: შემამოწმებელი კითხვები</h3>
+    <p>დაწერე ინსტრუქცია: მოდელმა თითო რიცხვზე შემამოწმებელი კითხვა დაწეროს. ახალი ჩატი <b>არ</b> გახსნა.</p>
+    <div class="cell"><label for="t4_u">შენი ინსტრუქცია</label><textarea id="t4_u" data-s data-req="ამოცანა 4: ჩემი ინსტრუქცია" data-pdf="ამოცანა 4, Chain-of-verification: ჩემი ინსტრუქცია"></textarea></div>
+    <div class="check" id="chk_t4"></div>
+    <details><summary>მინიშნება: ნიმუში და რატომ „რიცხვების გარეშე“</summary>
+     <div class="sample" id="s_t4"></div>
+     <ul><li>თუ კითხვაში ანგარიშის რიცხვი წერია, მოდელი მას უბრალოდ „დაადასტურებს“ და შეცდომას გაიმეორებს.</li></ul></details>
+    <div class="act"><button class="cp main" type="button" id="cpT4" data-copy="t4u">კოპირება: ჩემი ინსტრუქცია</button><span class="note" id="cpT4n">ჯერ დაწერე ინსტრუქცია.</span></div>
+    <div class="cell"><label for="t4_q">ჩასვი მოდელის კითხვები</label><textarea id="t4_q" data-s data-req="ამოცანა 4: კითხვები"></textarea></div>
+    <div class="nums"><div class="wide"><label for="t4_tokA">ტოკენები ჩატ A-ს ბოლოს</label><input id="t4_tokA" inputmode="numeric" data-s data-req="ამოცანა 4: ტოკენები ჩატი A"></div></div>
+   </div></li>
+   <li><span class="n">3</span><div><h3>ჩატი B: კითხვებზე პასუხი, დრაფტის გარეშე</h3>
+    <p>New chat. ღილაკი ააწყობს prompt-ს: მონაცემები + შენი კითხვები. დრაფტი იქ <b>არ</b> არის.</p>
+    <div class="act"><button class="cp main" type="button" id="cpT4b" data-copy="t4b">კოპირება: მონაცემები + კითხვები</button><span class="note" id="cpT4bn">ჯერ ჩასვი კითხვები.</span></div>
+    <div class="cell"><label for="t4_ans">ჩასვი მოდელის პასუხები</label><textarea class="big" id="t4_ans" data-s data-req="ამოცანა 4: შემოწმების პასუხები"></textarea></div>
+    <div class="nums"><div class="wide"><label for="t4_tokB">ტოკენები ჩატ B-ში</label><input id="t4_tokB" inputmode="numeric" data-s data-req="ამოცანა 4: ტოკენები ჩატი B"></div></div>
+   </div></li>
+   <li><span class="n">4</span><div><h3>ჩატი C: გასწორებული ანგარიში</h3>
+    <p>New chat. ღილაკი ააწყობს prompt-ს: დრაფტი + შემოწმების პასუხები + „გაასწორე“.</p>
+    <div class="act"><button class="cp main" type="button" id="cpT4c" data-copy="t4c">კოპირება: დრაფტი + პასუხები + გასწორება</button><span class="note" id="cpT4cn">ჯერ ჩასვი პასუხები.</span></div>
+    <div class="cell"><label for="t4_fin">ჩასვი საბოლოო ანგარიში</label><textarea class="big" id="t4_fin" data-s data-req="ამოცანა 4: საბოლოო ანგარიში" data-pdf="ამოცანა 4: საბოლოო ანგარიში" data-pdf-size="18"></textarea></div>
+    <div class="nums"><div class="wide"><label for="t4_tokC">ტოკენები ჩატ C-ში</label><input id="t4_tokC" inputmode="numeric" data-s data-req="ამოცანა 4: ტოკენები ჩატი C"></div></div>
+   </div></li>
+   <li><span class="n">5</span><div><h3>დაითვალე სწორი რიცხვები</h3>
+    <p>შეადარე დრაფტი და საბოლოო ანგარიში სწორ რიცხვებს (მინიშნებაშია). ჩაწერე, 5-დან რამდენი იყო სწორი.</p>
+    <details><summary>მინიშნება: სწორი რიცხვები</summary><ul>
+     <li>კვირის მთლიანი შემოსავალი: <b>3 142.60 ₾</b></li>
+     <li>ყველაზე მეტად გაცემული პროდუქტი: <b>ყავა, 491 ცალი</b></li>
+     <li>ჩამოწერილი პროდუქციის ხარჯი: <b>58.70 ₾</b></li>
+     <li>კრუასანის კვირის შემოსავალი: <b>642 ₾</b></li>
+     <li>მაკარონის კვირის მოგება: <b>62.70 ₾</b></li>
+     <li>რიცხვი სწორად ჩათვალე მხოლოდ მაშინ, თუ ზუსტად ემთხვევა.</li>
+    </ul></details>
+    <div class="nums">
+     <div class="wide"><label for="t4_before">დრაფტში სწორი (0–5)</label><input id="t4_before" inputmode="numeric" data-s data-req="ამოცანა 4: სწორი დრაფტში"></div>
+     <div class="wide"><label for="t4_after">საბოლოოში სწორი (0–5)</label><input id="t4_after" inputmode="numeric" data-s data-req="ამოცანა 4: სწორი საბოლოოში"></div>
+    </div>
+   </div></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ============ 6. Self-refine ============ -->
+<section class="band alt" id="t5">
+ <div class="wrap">
+  <h2>6. Self-refine: პოსტის დახვეწა კრიტერიუმებით</h2>
+  <p class="sub">მაკარონი ცუდად იყიდება. მოდელი Instagram-ის პოსტს დაწერს, მერე შენი კრიტერიუმებით ერთხელ შეაფასებს და გააუმჯობესებს. ყველაფერი ერთ ჩატშია.</p>
+  <ol class="steps">
+   <li><span class="n">1</span><div><h3>პირველი ვერსია</h3>
+    <p>New chat → კოპირება → Run. პოსტი აქ ჩასვი.</p>
+    <div class="act"><button class="cp" type="button" data-copy="t5a">კოპირება: მონაცემები + პოსტის მოთხოვნა</button></div>
+    <div class="cell"><label for="t5_v1">პოსტი, ვერსია 1</label><textarea class="big" id="t5_v1" data-s data-req="ამოცანა 5: ვერსია 1" data-pdf="ამოცანა 5: პოსტი, ვერსია 1" data-pdf-size="18"></textarea></div>
+    <div class="nums"><div class="wide"><label for="t5_tok1">ტოკენები ვერსია 1-ის შემდეგ</label><input id="t5_tok1" inputmode="numeric" data-s data-req="ამოცანა 5: ტოკენები ვერსია 1"></div></div>
+   </div></li>
+   <li><span class="n">2</span><div><h3>შენი 4 კრიტერიუმი</h3>
+    <p>დაწერე 4 კრიტერიუმი, თითო სტრიქონზე. თითოზე პასუხი უნდა იყოს „კი“ ან „არა“.</p>
+    <div class="cell"><label for="t5_u">ჩემი კრიტერიუმები</label><textarea id="t5_u" data-s data-req="ამოცანა 5: კრიტერიუმები" data-pdf="ამოცანა 5, Self-refine: ჩემი კრიტერიუმები"></textarea></div>
+    <div class="check" id="chk_t5"></div>
+    <details><summary>მინიშნება: ნიმუში</summary><div class="sample" id="s_t5"></div></details>
+   </div></li>
+   <li><span class="n">3</span><div><h3>იმავე ჩატში: შეფასება და გაუმჯობესება</h3>
+    <p>ღილაკი შენს კრიტერიუმებს შეფასების prompt-ში ჩასვამს. ახალი ჩატი <b>არ</b> გახსნა.</p>
+    <div class="act"><button class="cp main" type="button" id="cpT5" data-copy="t5b">კოპირება: შეფასება ჩემი კრიტერიუმებით</button><span class="note" id="cpT5n">ჯერ დაწერე კრიტერიუმები.</span></div>
+    <div class="cell"><label for="t5_v2">პოსტი, ვერსია 2</label><textarea class="big" id="t5_v2" data-s data-req="ამოცანა 5: ვერსია 2" data-pdf="ამოცანა 5: პოსტი, ვერსია 2" data-pdf-size="18"></textarea></div>
+    <div class="nums"><div class="wide"><label for="t5_tok2">ტოკენები ჩატის ბოლოს</label><input id="t5_tok2" inputmode="numeric" data-s data-req="ამოცანა 5: ტოკენები ჩატის ბოლოს"></div></div>
+   </div></li>
+   <li><span class="n">4</span><div><h3>შეაფასე თავად</h3>
+    <p>ორივე ვერსია შენი კრიტერიუმებით შეაფასე. მოდელის შეფასებას ნუ დაეყრდნობი.</p>
+    <details><summary>მინიშნება: რატომ თავად?</summary><ul>
+     <li>მოდელი სიტყვებს ცუდად ითვლის: 80-სიტყვიან პოსტს შეიძლება „40 სიტყვა“ უწოდოს.</li>
+     <li>ფასი ცხრილში შეამოწმე: მაკარონი 1.5 ₾ ღირს. ცხრილში არც გემოები წერია და არც ფასდაკლება მაკარონზე.</li>
+    </ul></details>
+    <div class="nums">
+     <div class="wide"><label for="t5_s1">ვერსია 1: შესრულებული კრიტერიუმები (0–4)</label><input id="t5_s1" inputmode="numeric" data-s data-req="ამოცანა 5: ქულა ვერსია 1"></div>
+     <div class="wide"><label for="t5_s2">ვერსია 2: შესრულებული კრიტერიუმები (0–4)</label><input id="t5_s2" inputmode="numeric" data-s data-req="ამოცანა 5: ქულა ვერსია 2"></div>
+    </div>
+   </div></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ============ 7. Tree of thoughts ============ -->
+<section class="band" id="t6">
+ <div class="wrap">
+  <h2>7. Tree of thoughts: რომელი პროდუქტი ამოვიღოთ?</h2>
+  <div class="q">კითხვა: ერთი პროდუქტი მენიუდან უნდა ამოვიღოთ. რომელი?</div>
+  <h3 style="margin-top:18px">A. ჩვეულებრივი prompt</h3>
+  <div class="act"><button class="cp" type="button" data-copy="t6a">კოპირება: მონაცემები + კითხვა + „მხოლოდ საბოლოო პასუხი“</button></div>
+  <div class="nums">
+   <div class="wide"><label for="t6_a">პროდუქტი</label><input id="t6_a" data-s data-req="ამოცანა 6, A: პროდუქტი"></div>
+   <div class="wide"><label for="t6_a_tok">ტოკენები</label><input id="t6_a_tok" inputmode="numeric" data-s data-req="ამოცანა 6, A: ტოკენები"></div>
+  </div>
+  <h3 style="margin-top:22px">B. Tree of thoughts: დაწერე ინსტრუქცია</h3>
+  <p class="sub">მოდელმა რამდენიმე ვარიანტი უნდა განიხილოს, შეაფასოს, სუსტები ჩამოჭრას და ერთი განავითაროს.</p>
+  <div class="cell"><label for="t6_u">შენი ინსტრუქცია</label><textarea id="t6_u" data-s data-req="ამოცანა 6: ჩემი ინსტრუქცია" data-pdf="ამოცანა 6, Tree of thoughts: ჩემი ინსტრუქცია"></textarea></div>
+  <div class="check" id="chk_t6"></div>
+  <details><summary>მინიშნება: ნიმუში</summary><div class="sample" id="s_t6"></div></details>
+  <div class="act"><button class="cp main" type="button" id="cpT6" data-copy="t6b">კოპირება: მონაცემები + კითხვა + ჩემი ინსტრუქცია</button><span class="note" id="cpT6n">ჯერ დაწერე ინსტრუქცია.</span></div>
+  <div class="nums">
+   <div class="wide"><label for="t6_b">პროდუქტი</label><input id="t6_b" data-s data-req="ამოცანა 6, B: პროდუქტი"></div>
+   <div class="wide"><label for="t6_b_tok">ტოკენები</label><input id="t6_b_tok" inputmode="numeric" data-s data-req="ამოცანა 6, B: ტოკენები"></div>
+  </div>
+  <details><summary>მინიშნება: შეამოწმე რიცხვები</summary><ul>
+   <li>მაკარონი: კვირის მოგება <b>62.70 ₾</b>, ჩამოწერილი <b>38</b> ცალი. ჩიზქეიქი: მოგება <b>210 ₾</b>. ტორტის ნაჭერი: მოგება <b>250.80 ₾</b>.</li>
+   <li>შეადარე ეს რიცხვები მოდელის მსჯელობას. გადაწყვეტილება სწორი შეიძლება იყოს, რიცხვები კი არა.</li>
+  </ul></details>
+  <div class="cell"><label for="t6_note">რა მოგცა Tree of thoughts-მა, რაც A-მ არა? ღირდა ეს მეტ ტოკენად?</label><textarea id="t6_note" data-s data-req="ამოცანა 6: შენიშვნა" data-pdf="ამოცანა 6: რა მოგცა Tree of thoughts-მა"></textarea></div>
+ </div>
+</section>
+
+<!-- ============ 8. შედარება და დასკვნა ============ -->
+<section class="band alt" id="results">
+ <div class="wrap">
+  <h2>8. შედარება: ხარისხი და ტოკენები</h2>
+  <p class="sub">ცხრილი თავად ივსება. „ფასი ×“ აჩვენებს, რამდენჯერ მეტი ტოკენი დახარჯა ტექნიკამ ჩვეულებრივ prompt-თან შედარებით.</p>
+  <div class="tablewrap"><table class="cmp" id="cmp"></table></div>
+
+  <h2 style="margin-top:36px">9. დასკვნა ორ წინადადებაში</h2>
+  <div class="concl">
+   <label for="c1">1. რომელმა ტექნიკამ მოგცა ყველაზე დიდი გაუმჯობესება ყველაზე მცირე ფასად? დაასაბუთე ცხრილის რიცხვებით.</label><textarea id="c1" data-s data-req="დასკვნა 1" data-pdf="დასკვნა 1"></textarea>
+   <label for="c2">2. რომელი ტექნიკა არ ღირდა ამ ამოცანაზე და რატომ?</label><textarea id="c2" data-s data-req="დასკვნა 2" data-pdf="დასკვნა 2"></textarea>
+  </div>
+  <div class="act" style="margin-top:20px">
+   <button class="cp main" id="download" type="button">ჩამოტვირთე PDF</button>
+   <button class="cp" id="reset" type="button">გასუფთავება</button>
+   <span class="status" id="status" role="status" aria-live="polite"></span>
+  </div>
+  <p class="note" id="missing" style="margin-top:8px"></p>
+  <p class="note">PDF ჩამოტვირთე და ატვირთე სასწავლო პორტალზე. ჩანაწერები მხოლოდ შენს ბრაუზერში ინახება და არსად იგზავნება.</p>
+  <p class="note" style="margin-top:28px;font-size:13px">ავტორი: <a href="https://shotamart.github.io/" style="color:inherit">შოთა მარტყოფლიშვილი</a> · Skillwill · <a href="../" style="color:inherit">ყველა დავალება</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.ka" rel="license" style="color:inherit">CC BY 4.0</a></p>
+ </div>
+</section>
+
+<script>
+{
+/* ================= კონფიგურაცია ================= */
+const CFG={
+ KEY:"advanced-reasoning-techniques-2026-12",
+ PDF_FILE:"Advanced reasoning - პრაქტიკული დავალება.pdf",
+ PDF_KICK:"SKILLWILL · Advanced reasoning · პრაქტიკული დავალება",
+ PDF_TITLE:"ექვსი ტექნიკა, ერთი საკონდიტრო: რომელი ღირს თავის ფასად?"
+};
+const DATA="საკონდიტრო „ვანილი“ — ერთი კვირის მონაცემები\n\nპროდუქტი | ფასი (₾) | ინგრედიენტი (₾) | ორშ | სამ | ოთხ | ხუთ | პარ | შაბ | კვი | ჩამოწერილი კვირაში\nეკლერი | 2.5 | 0.9 | 31 | 25 | 18 | 28 | 32 | 32 | 27 | 6\nკრუასანი | 3 | 1.1 | 28 | 24 | 31 | 27 | 28 | 43 | 43 | 9\nტორტის ნაჭერი | 4 | 1.6 | 11 | 12 | 14 | 18 | 18 | 17 | 24 | 4\nჩიზქეიქი | 5 | 2.2 | 11 | 9 | 12 | 12 | 12 | 17 | 9 | 3\nმაკარონი | 1.5 | 0.8 | 12 | 19 | 13 | 15 | 20 | 30 | 24 | 38\nყავა | 2 | 0.5 | 46 | 63 | 69 | 57 | 65 | 103 | 88 | 0\n\nცხრილში წერია გაცემული ერთეულების რაოდენობა (ცალი).\n\nწესები:\n1. შაბათს და კვირას ტორტის ნაჭერსა და ჩიზქეიქზე 10% ფასდაკლებაა.\n2. ოთხშაბათს კრუასანზე მოქმედებს აქცია „2 + 1“: ყოველი მესამე კრუასანი უფასოა.\n3. ჩამოწერილი პროდუქტი არ გაყიდულა: შემოსავალი არ მოაქვს, მაგრამ მისი ინგრედიენტი ხარჯად ითვლება.\n4. ხარჯი = ინგრედიენტის ფასი × (გაცემული + ჩამოწერილი). მოგება = შემოსავალი − ხარჯი.";
+const ROWS=[["პროდუქტი", "ფასი (₾)", "ინგრედიენტი (₾)", "ორშ", "სამ", "ოთხ", "ხუთ", "პარ", "შაბ", "კვი", "ჩამოწერილი კვირაში"], ["ეკლერი", "2.5", "0.9", "31", "25", "18", "28", "32", "32", "27", "6"], ["კრუასანი", "3", "1.1", "28", "24", "31", "27", "28", "43", "43", "9"], ["ტორტის ნაჭერი", "4", "1.6", "11", "12", "14", "18", "18", "17", "24", "4"], ["ჩიზქეიქი", "5", "2.2", "11", "9", "12", "12", "12", "17", "9", "3"], ["მაკარონი", "1.5", "0.8", "12", "19", "13", "15", "20", "30", "24", "38"], ["ყავა", "2", "0.5", "46", "63", "69", "57", "65", "103", "88", "0"]];
+const RULES=["შაბათს და კვირას ტორტის ნაჭერსა და ჩიზქეიქზე 10% ფასდაკლებაა.", "ოთხშაბათს კრუასანზე მოქმედებს აქცია „2 + 1“: ყოველი მესამე კრუასანი უფასოა.", "ჩამოწერილი პროდუქტი არ გაყიდულა: შემოსავალი არ მოაქვს, მაგრამ მისი ინგრედიენტი ხარჯად ითვლება.", "ხარჯი = ინგრედიენტის ფასი × (გაცემული + ჩამოწერილი). მოგება = შემოსავალი − ხარჯი."];
+const ONLY="უპასუხე მხოლოდ საბოლოო პასუხით, ახსნის გარეშე.";
+const Q={
+ t1:"რომელ დღეს იყო ყველაზე დიდი შემოსავალი და რამდენი ლარით აღემატება ის ყველაზე მცირე შემოსავლის დღეს?",
+ t2:"რამდენია კვირის წმინდა მოგება?",
+ t3:"ოთხშაბათს რამდენი ლარი შემოიტანა კრუასანმა?",
+ t6:"ერთი პროდუქტი მენიუდან უნდა ამოვიღოთ. რომელი?"
+};
+const REP="დაწერე მეპატრონისთვის კვირის მოკლე ანგარიში 5 პუნქტად:\n1) კვირის მთლიანი შემოსავალი;\n2) ყველაზე მეტად გაცემული პროდუქტი და მისი რაოდენობა;\n3) ჩამოწერილი პროდუქციის ხარჯი;\n4) კრუასანის კვირის შემოსავალი;\n5) მაკარონის კვირის მოგება.\nთითო პუნქტი — ერთი წინადადება რიცხვით.";
+const PROMPTS={
+ t2b2:"ახლა უპასუხე ქვეკითხვებს სათითაოდ, თანმიმდევრობით. ყოველ პასუხში გამოიყენე წინა პასუხები. ბოლოს დაწერე კვირის წმინდა მოგება."
+};
+const SAMPLES={
+ s_t1:"ჯერ გაიგე ამოცანა და დაწერე გეგმა. მერე შეასრულე გეგმა ნაბიჯ-ნაბიჯ და ბოლოს დაწერე პასუხი: დღე და სხვაობა ლარებში.",
+ s_t2:"ჯერ ნუ ამოხსნი. დაშალე ამოცანა 4–6 მარტივ ქვეკითხვად, რომლებსაც თანმიმდევრობით თუ ვუპასუხებთ, საბოლოო პასუხამდე მივალთ. დაწერე მხოლოდ ქვეკითხვები.",
+ s_t3:"იფიქრე ნაბიჯ-ნაბიჯ და ბოლოს ცალკე სტრიქონზე დაწერე: პასუხი: X ლარი.",
+ s_t4:"შენი ანგარიშის თითო რიცხვისთვის დაწერე ერთი შემამოწმებელი კითხვა, რომლითაც ეს რიცხვი ცხრილიდან თავიდან დაითვლება. კითხვებში შენი ანგარიშის რიცხვები არ ჩაწერო. დაწერე მხოლოდ კითხვები, პასუხების გარეშე.",
+ s_t5:"დასახელებულია პროდუქტი და მისი ფასი ცხრილიდან.\nპოსტი 50 სიტყვაზე მოკლეა.\nბოლოს არის მოწოდება: რა გააკეთოს მკითხველმა.\nარ არის მოგონილი ფასდაკლება, აქცია ან ინფორმაცია, რომელიც ცხრილში არ წერია.",
+ s_t6:"ჯერ დაასახელე 3 კანდიდატი. თითოეული შეაფასე სამი კრიტერიუმით — კვირის მოგება, გაცემული რაოდენობა, ჩამოწერილი რაოდენობა — რიცხვებით, და მიეცი ქულა 1-დან 10-მდე (10 = ყველაზე მეტად ღირს ამოღება). ორი ყველაზე სუსტი ვარიანტი ჩამოჭერი. დარჩენილისთვის განიხილე, რით ჩავანაცვლოთ. ბოლოს დაწერე საბოლოო გადაწყვეტილება ერთ წინადადებაში."
+};
+const CHECKS={
+ chk_t1:["ჯერ გეგმას ითხოვს","მერე გეგმის შესრულებას ნაბიჯ-ნაბიჯ","ბოლოს საბოლოო პასუხს: დღე და სხვაობა"],
+ chk_t2:["ითხოვს ამოცანის დაშლას რამდენიმე ქვეკითხვად","ჯერ ამოხსნას არ ითხოვს","ქვეკითხვები თანმიმდევრულია: წინა პასუხი შემდეგს ეხმარება"],
+ chk_t3:["ითხოვს მსჯელობას ნაბიჯ-ნაბიჯ","ითხოვს საბოლოო პასუხს ცალკე სტრიქონზე, რომ ადვილად შეადარო"],
+ chk_t4:["თითო რიცხვზე ერთ კითხვას ითხოვს","კითხვებში ანგარიშის რიცხვები არ უნდა ეწეროს","მხოლოდ კითხვებს ითხოვს, პასუხების გარეშე"],
+ chk_t5:["4 კრიტერიუმია, თითო სტრიქონზე","თითოზე პასუხი „კი“ ან „არა“-ა","ერთი კრიტერიუმი ამოწმებს, რომ ცხრილში არარსებული არაფერი მოიგონოს"],
+ chk_t6:["ითხოვს 3 კანდიდატს","თითოს აფასებს კრიტერიუმებით, რიცხვებით","სუსტებს ჭრის და ერთს ავითარებს","ბოლოს ერთ გადაწყვეტილებას ითხოვს"]
+};
+const withQ=(q,tail)=>DATA+"\n\nკითხვა: "+q+"\n\n"+tail;
+const COPY={
+ t1a:()=>withQ(Q.t1,ONLY), t1b:()=>withQ(Q.t1,v("t1_u")),
+ t2a:()=>withQ(Q.t2,ONLY), t2b:()=>DATA+"\n\nამოცანა: დაითვალე კვირის წმინდა მოგება.\n"+v("t2_u"), t2b2:()=>PROMPTS.t2b2,
+ t3a:()=>withQ(Q.t3,ONLY), t3b:()=>withQ(Q.t3,v("t3_u")),
+ t4a:()=>DATA+"\n\n"+REP, t4u:()=>v("t4_u"),
+ t4b:()=>DATA+"\n\nუპასუხე თითო კითხვას ცალ-ცალკე. თითოეულზე იფიქრე ნაბიჯ-ნაბიჯ და ბოლოს დაწერე მოკლე პასუხი რიცხვით.\n\nკითხვები:\n"+v("t4_q"),
+ t4c:()=>"ქვემოთ არის კვირის ანგარიში და შემოწმების პასუხები. შეადარე ანგარიშის თითო რიცხვი შემოწმების პასუხს. სადაც არ ემთხვევა, დაიჯერე შემოწმება და გაასწორე. დაწერე საბოლოო ანგარიში 5 პუნქტად.\n\nანგარიში:\n"+v("t4_rep")+"\n\nშემოწმების პასუხები:\n"+v("t4_ans"),
+ t5a:()=>DATA+"\n\nდაწერე Instagram-ის პოსტი, რომელიც ხვალ მაკარონის გაყიდვებს გაზრდის.",
+ t5b:()=>"შეაფასე შენი პოსტი ამ კრიტერიუმებით:\n"+v("t5_u")+"\n\nთითო კრიტერიუმზე დაწერე ✓ ან ✗ და ერთი წინადადება — რატომ. მერე დაწერე გაუმჯობესებული პოსტი.",
+ t6a:()=>withQ(Q.t6,ONLY), t6b:()=>withQ(Q.t6,v("t6_u"))
+};
+const ENABLE={cpT1:()=>!!v("t1_u"),cpT2:()=>!!v("t2_u"),cpT3:()=>!!v("t3_u"),cpT4:()=>!!v("t4_u"),cpT4b:()=>!!v("t4_q"),cpT4c:()=>!!(v("t4_rep")&&v("t4_ans")),cpT5:()=>!!v("t5_u"),cpT6:()=>!!v("t6_u")};
+
+/* რიცხვის წაკითხვა: „3,366“ → 3366, „227,2“ → 227.2 */
+function num(id){let s=v(id).replace(/\s/g,"");if(!s)return null;
+ if(/^\d{1,3}(,\d{3})+(\.\d+)?/.test(s))s=s.replace(/,/g,"");else s=s.replace(",",".");
+ const m=s.match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):null}
+const ANS={t1:227.2,t2:1949.1,t3:63};
+const near=(a,b)=>a!=null&&Math.abs(a-b)<0.051;
+const f2=x=>x==null?"—":(Math.round(x*100)/100).toLocaleString("en-US",{maximumFractionDigits:2});
+const isSat=s=>/^\s*შაბ/.test(s);
+function t1ok(p){const d=v("t1_"+p+"_day"),n=num("t1_"+p+"_num");if(!d||n==null)return null;return isSat(d)&&near(n,ANS.t1)}
+function t2ok(p){const n=num("t2_"+p+"_num");if(n==null)return null;return near(n,ANS.t2)}
+function majority(p){const xs=[1,2,3].map(i=>num("t3_"+p+i));if(xs.some(x=>x==null))return null;
+ const c={};for(const x of xs){const k=(Math.round(x*100)/100);c[k]=(c[k]||0)+1}
+ let best=null,bc=0;for(const k in c)if(c[k]>bc){bc=c[k];best=+k}return bc>=2?{val:best,cnt:bc}:{val:null,cnt:1}}
+function t3ok(p){const m=majority(p);if(!m)return null;return m.val!=null&&near(m.val,ANS.t3)}
+const CONTROLS={
+ t1ca:()=>{const r=t1ok("a");if(r==null)return null;return r?{ok:true,text:"✓ სწორია: შაბათი, 227.20 ₾."}:{ok:false,text:"✗ არასწორია. სწორი: შაბათი, 227.20 ₾ (597.70 − 370.50, ორშაბათი)."}},
+ t1cb:()=>{const r=t1ok("b");if(r==null)return null;return r?{ok:true,text:"✓ სწორია: შაბათი, 227.20 ₾."}:{ok:false,text:"✗ არასწორია. სწორი: შაბათი, 227.20 ₾. ნახე, რომელ დღეზე შეცდა მოდელი."}},
+ t2ca:()=>{const r=t2ok("a");if(r==null)return null;return r?{ok:true,text:"✓ სწორია: 1 949.10 ₾."}:{ok:false,text:"✗ არასწორია. სწორი: 1 949.10 ₾. ცდება "+f2(Math.abs(num("t2_a_num")-ANS.t2))+" ₾-ით."}},
+ t2cb:()=>{const r=t2ok("b");if(r==null)return null;return r?{ok:true,text:"✓ სწორია: 1 949.10 ₾."}:{ok:false,text:"✗ არასწორია. სწორი: 1 949.10 ₾. ცდება "+f2(Math.abs(num("t2_b_num")-ANS.t2))+" ₾-ით."}},
+ t3ca:()=>{const m=majority("a");if(!m)return null;if(m.val==null)return{ok:false,text:"✗ უმრავლესობა არ არის: სამივე პასუხი განსხვავებულია. სწორი: 63 ₾."};return near(m.val,ANS.t3)?{ok:true,text:"✓ უმრავლესობა: "+f2(m.val)+" ₾ ("+m.cnt+"/3). სწორია."}:{ok:false,text:"✗ უმრავლესობა: "+f2(m.val)+" ₾ ("+m.cnt+"/3). სწორი: 63 ₾ (31-დან 10 უფასოა, 21 × 3)."}},
+ t3cb:()=>{const m=majority("b");if(!m)return null;if(m.val==null)return{ok:false,text:"✗ უმრავლესობა არ არის: სამივე პასუხი განსხვავებულია. სწორი: 63 ₾."};return near(m.val,ANS.t3)?{ok:true,text:"✓ უმრავლესობა: "+f2(m.val)+" ₾ ("+m.cnt+"/3). სწორია."}:{ok:false,text:"✗ უმრავლესობა: "+f2(m.val)+" ₾ ("+m.cnt+"/3). სწორი: 63 ₾."}}
+};
+const REVEAL=()=>true;
+const mark=r=>r==null?"—":(r?"✓":"✗");
+const cls=r=>r==null?"":(r?"y":"x");
+function rowsData(){
+ const tA3=num("t3_at"),tB3=num("t3_bt");
+ const sum=(...ids)=>{const xs=ids.map(num);return xs.some(x=>x==null)?null:xs.reduce((a,b)=>a+b,0)};
+ const s=(id)=>{const x=num(id);return x==null?null:x};
+ return [
+  {n:"Plan-and-solve",a:mark(t1ok("a")),ac:cls(t1ok("a")),b:mark(t1ok("b")),bc:cls(t1ok("b")),ta:s("t1_a_tok"),tb:s("t1_b_tok")},
+  {n:"Least-to-most",a:mark(t2ok("a")),ac:cls(t2ok("a")),b:mark(t2ok("b")),bc:cls(t2ok("b")),ta:s("t2_a_tok"),tb:s("t2_b_tok")},
+  {n:"Self-consistency",a:mark(t3ok("a"))+" (3 მოკლე)",ac:cls(t3ok("a")),b:mark(t3ok("b"))+" (3 მსჯელობით)",bc:cls(t3ok("b")),ta:tA3==null?null:3*tA3,tb:tB3==null?null:3*tB3},
+  {n:"Chain-of-verification",a:(s("t4_before")??"—")+"/5",ac:"",b:(s("t4_after")??"—")+"/5",bc:"",ta:s("t4_tok1"),tb:sum("t4_tokA","t4_tokB","t4_tokC")},
+  {n:"Self-refine",a:(s("t5_s1")??"—")+"/4",ac:"",b:(s("t5_s2")??"—")+"/4",bc:"",ta:s("t5_tok1"),tb:s("t5_tok2")},
+  {n:"Tree of thoughts",a:v("t6_a")||"—",ac:"",b:v("t6_b")||"—",bc:"",ta:s("t6_a_tok"),tb:s("t6_b_tok")}
+ ];
+}
+const ratio=(a,b)=>(a&&b)?"×"+(Math.round(b/a*10)/10):"—";
+const tk=x=>x==null?"—":Math.round(x).toLocaleString("en-US");
+function drawResults(rv){
+ $("cmp").innerHTML=`<thead><tr><th>ტექნიკა</th><th>A: შედეგი</th><th>B: შედეგი</th><th>A: ტოკენები</th><th>B: ტოკენები</th><th>ფასი ×</th></tr></thead><tbody>`+
+  rowsData().map(r=>`<tr><td><b>${esc(r.n)}</b></td><td class="${r.ac}">${esc(r.a)}</td><td class="${r.bc}">${esc(r.b)}</td><td>${tk(r.ta)}</td><td>${tk(r.tb)}</td><td class="r">${ratio(r.ta,r.tb)}</td></tr>`).join("")+`</tbody>`;
+}
+const PDF_TOP=row=>[row("შედეგები: ჩვეულებრივი (A) → ტექნიკით (B)",{size:26,weight:700,color:"#a92118"})].concat(
+ rowsData().map(r=>row(r.n+": "+r.a+" → "+r.b+" · ტოკენები "+tk(r.ta)+" → "+tk(r.tb)+" ("+ratio(r.ta,r.tb)+")",{size:20,indent:24})));
+/* მონაცემების ცხრილი მომზადების სექციაში */
+document.getElementById("dataTable").innerHTML="<thead><tr>"+ROWS[0].map(h=>"<th>"+h+"</th>").join("")+"</tr></thead><tbody>"+ROWS.slice(1).map(r=>"<tr>"+r.map((c,i)=>i==0?"<td><b>"+c+"</b></td>":"<td>"+c+"</td>").join("")+"</tr>").join("")+"</tbody>";
+document.getElementById("rulesList").innerHTML=RULES.map(r=>"<li>"+r+"</li>").join("");
+
+/* ================= ქვემოთ ძრავაა: ჩვეულებრივ არ იცვლება ================= */
+
+const $=id=>document.getElementById(id);
+let S={};try{S=JSON.parse(localStorage.getItem(CFG.KEY)||"{}")}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(CFG.KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const v=id=>($(id)?.value||"").trim();
+
+for(const k in PROMPTS){const el=$(k+"Text");if(el)el.textContent=PROMPTS[k]}
+for(const k in SAMPLES){const el=$(k);if(el)el.textContent=SAMPLES[k]}
+for(const k in CHECKS){const el=$(k);if(el)el.innerHTML=`<b>ჩეკლისტი: გაშვებამდე მონიშნე</b>`+CHECKS[k].map((t,i)=>`<label for="${k}_${i}"><input type="checkbox" id="${k}_${i}" data-s>${esc(t)}</label>`).join("")}
+
+const fields=document.querySelectorAll("[data-s]");
+const val=f=>f.type==="checkbox"?f.checked:f.value;
+for(const f of fields){
+ if(S[f.id]!=null){if(f.type==="checkbox")f.checked=!!S[f.id];else f.value=S[f.id]}
+ const h=()=>{S[f.id]=val(f);save();draw()};
+ f.addEventListener("input",h);f.addEventListener("change",h);
+}
+const msg=$("status");
+const setStatus=(t,err)=>{msg.textContent=t;msg.className="status"+(err?" err":"")};
+async function copyText(text,btn){
+ const o=btn.textContent;
+ try{await navigator.clipboard.writeText(text);btn.textContent="დაკოპირდა ✓"}
+ catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.append(ta);ta.select();
+  try{document.execCommand("copy");btn.textContent="დაკოპირდა ✓"}catch(e2){btn.textContent="ვერ დაკოპირდა: მონიშნე ტექსტი ხელით"}ta.remove()}
+ setTimeout(()=>btn.textContent=o,1600);
+}
+document.querySelectorAll("button[data-copy]").forEach(b=>b.addEventListener("click",()=>{const f=COPY[b.dataset.copy];if(f)copyText(f(),b)}));
+
+function missing(){return [...document.querySelectorAll("[data-req]")].filter(f=>!v(f.id)).map(f=>f.dataset.req)}
+function draw(){
+ for(const id in CONTROLS){const el=$(id);if(!el)continue;if(!el.dataset.empty)el.dataset.empty=el.textContent;const r=CONTROLS[id]();
+  if(!r){el.className="ctrl";el.textContent=el.dataset.empty}else{el.className="ctrl "+(r.ok?"good":"bad");el.textContent=r.text}}
+ for(const id in ENABLE){const b=$(id);if(!b)continue;b.disabled=!ENABLE[id]();const n=$(id+"n");if(n)n.style.display=b.disabled?"":"none"}
+ drawResults(REVEAL());
+ const m=missing();
+ $("download").disabled=!!m.length||busy;
+ $("missing").textContent=m.length?"PDF-ისთვის შეავსე: "+m.join(" • "):"ყველაფერი შევსებულია. შეგიძლია PDF ჩამოტვირთო.";
+}
+
+let armed=false;
+$("reset").addEventListener("click",ev=>{
+ if(!armed){armed=true;ev.target.textContent="დიახ, წაშალე ყველაფერი";setStatus("კიდევ ერთხელ დააჭირე წასაშლელად.");setTimeout(()=>{armed=false;ev.target.textContent="გასუფთავება"},4000);return}
+ armed=false;ev.target.textContent="გასუფთავება";S={};save();for(const f of fields){if(f.type==="checkbox")f.checked=false;else f.value=""}draw();setStatus("ჩანაწერები გასუფთავდა.");
+});
+
+/* ---------- PDF: canvas → JPEG → PDF, ბიბლიოთეკის გარეშე ---------- */
+let busy=false;
+const PX={w:1240,h:1754,left:72,top:170,bottom:80};
+const FONT='"Noto Sans Georgian","Segoe UI",Sylfaen,sans-serif';
+function wrap(ctx,text,width){
+ const out=[];
+ for(const para of String(text).split(/\r?\n/)){
+  let line="";
+  for(const word of para.trim().split(/\s+/)){
+   if(!word)continue;
+   const ext=line?line+" "+word:word;
+   if(ctx.measureText(ext).width<=width){line=ext;continue}
+   if(line)out.push(line);
+   line="";
+   for(const ch of word){if(line&&ctx.measureText(line+ch).width>width){out.push(line);line=""}line+=ch}
+  }
+  out.push(line);
+ }
+ return out;
+}
+async function buildPages(){
+ const canvas=document.createElement("canvas");canvas.width=PX.w;canvas.height=PX.h;
+ const ctx=canvas.getContext("2d",{alpha:false});
+ const W=PX.w-2*PX.left;
+ const blocks=[];
+ const row=(text,o={})=>({text,size:o.size||22,weight:o.weight||400,color:o.color||"#111827",gap:o.gap||0,indent:o.indent||0});
+ const para=(text,o={})=>{ctx.font=(o.weight||400)+" "+(o.size||22)+"px "+FONT;return wrap(ctx,text,W-(o.indent||0)).map(l=>row(l,o))};
+ const head=t=>row(t,{size:26,weight:700,color:"#a92118",gap:12});
+ for(const r of PDF_TOP(row))blocks.push([r]);
+ for(const el of document.querySelectorAll("[data-pdf]")){
+  blocks.push([row("",{size:8})]);
+  if(el.classList.contains("check")){
+   const boxes=el.querySelectorAll("input[type=checkbox]");
+   blocks.push([row(el.dataset.pdf+": "+[...boxes].filter(b=>b.checked).length+" / "+boxes.length+" პუნქტი მონიშნულია",{size:19,color:"#475569",indent:24})]);
+   continue;
+  }
+  blocks.push([head(el.dataset.pdf)]);
+  for(const r of para(v(el.id)||"—",{size:+(el.dataset.pdfSize||20),indent:24}))blocks.push([r]);
+ }
+ const lineH=r=>Math.round(r.size*1.55)+r.gap;
+ const cap=PX.h-PX.top-PX.bottom;
+ const pages=[];let cur=[],used=0;
+ for(const bk of blocks){
+  const h=bk.reduce((s,r)=>s+lineH(r),0);
+  if(used+h>cap&&cur.length){pages.push(cur);cur=[];used=0}
+  for(const r of bk){if(used+lineH(r)>cap){pages.push(cur);cur=[];used=0}cur.push(r);used+=lineH(r)}
+ }
+ if(cur.length)pages.push(cur);
+ const jpegs=[];
+ for(let pg=0;pg<pages.length;pg++){
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,PX.w,PX.h);
+  ctx.fillStyle="#bf281e";ctx.fillRect(PX.left,50,7,72);
+  ctx.font="700 20px "+FONT;ctx.fillText(CFG.PDF_KICK,PX.left+20,77,W-20);
+  ctx.fillStyle="#111827";ctx.font="700 30px "+FONT;
+  ctx.fillText(CFG.PDF_TITLE,PX.left+20,118,W-20);
+  let y=PX.top;
+  for(const r of pages[pg]){
+   y+=r.gap;
+   ctx.fillStyle=r.color;ctx.font=r.weight+" "+r.size+"px "+FONT;
+   ctx.fillText(r.text,PX.left+r.indent,y+r.size,W-r.indent);
+   y+=Math.round(r.size*1.55);
+  }
+  ctx.fillStyle="#475569";ctx.font="18px "+FONT;
+  ctx.fillText("გვერდი "+(pg+1)+" / "+pages.length,PX.left,PX.h-36);
+  const blob=await new Promise((res,rej)=>canvas.toBlob(x=>x?res(x):rej(new Error("jpeg")),"image/jpeg",0.93));
+  jpegs.push(new Uint8Array(await blob.arrayBuffer()));
+ }
+ return jpegs;
+}
+function makePdf(jpegs){
+ const enc=new TextEncoder();const parts=[];const offsets=[0];let pos=0;
+ const add=p=>{const b=typeof p==="string"?enc.encode(p):p;parts.push(b);pos+=b.length};
+ const obj=(id,content)=>{offsets[id]=pos;add(id+" 0 obj\n");for(const c of content)add(c);add("\nendobj\n")};
+ add("%PDF-1.4\n");
+ obj(1,["<< /Type /Catalog /Pages 2 0 R >>"]);
+ obj(2,["<< /Type /Pages /Count "+jpegs.length+" /Kids ["+jpegs.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"] >>"]);
+ const paint="q 595.28 0 0 841.89 0 0 cm /PageImage Do Q\n";
+ jpegs.forEach((j,i)=>{
+  const id=3+3*i;
+  obj(id,["<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /PageImage "+(id+1)+" 0 R >> >> /Contents "+(id+2)+" 0 R >>"]);
+  obj(id+1,["<< /Type /XObject /Subtype /Image /Width "+PX.w+" /Height "+PX.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+j.length+" >>\nstream\n",j,"\nendstream"]);
+  obj(id+2,["<< /Length "+paint.length+" >>\nstream\n"+paint+"endstream"]);
+ });
+ const xref=pos;
+ add("xref\n0 "+offsets.length+"\n0000000000 65535 f \n");
+ for(const o of offsets.slice(1))add(String(o).padStart(10,"0")+" 00000 n \n");
+ add("trailer\n<< /Size "+offsets.length+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
+ return new Blob(parts,{type:"application/pdf"});
+}
+$("download").addEventListener("click",async()=>{
+ if(busy||missing().length)return;
+ busy=true;draw();setStatus("PDF მზადდება…");
+ try{
+  await Promise.race([Promise.all([document.fonts?.load("700 24px 'Noto Sans Georgian'"),document.fonts?.load("400 24px 'Noto Sans Georgian'")]),new Promise(r=>setTimeout(r,1500))]);
+  const url=URL.createObjectURL(makePdf(await buildPages()));
+  const a=document.createElement("a");a.href=url;a.download=CFG.PDF_FILE;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  setStatus("PDF მზადაა. ატვირთე სასწავლო პორტალზე.");
+ }catch(e){setStatus("PDF ვერ შეიქმნა. ისევ სცადე.",true)}
+ finally{busy=false;draw()}
+});
+draw();
+}
+</script>
+</body>
+</html>
