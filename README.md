@@ -20,6 +20,7 @@ Skillwill-ის კურსების პრაქტიკული და�
 
 | დღე | დავალება | რას ასწავლის |
 |---|---|---|
+| 14 | [ექვსი ტექნიკა, ერთი საკონდიტრო: რომელი ღირს თავის ფასად?](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-advanced-reasoning-techniques/) | ექვსი advanced reasoning ტექნიკა ერთ მონაცემზე: ხარისხისა და ტოკენების შედარება, „ფასი ×“ (Google AI Studio) |
 | 12 | [ერთი დიდი prompt თუ სამი ნაბიჯი: ააწყე ჯაჭვი თავად](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/day-12-chaining/) | ამოცანის დაშლა და prompt-ების ჯაჭვი: ამოღება → დრაფტი → შემოწმება (Google AI Studio) |
 
 წინა დავალებები და ჩემი სხვა პროექტები: [shotamart.github.io](https://shotamart.github.io/).
