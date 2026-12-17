@@ -68,6 +68,9 @@
   .slot .hint{font-size:12.5px;color:var(--ink3)}
   .slot img{max-width:100%;max-height:260px;border-radius:8px;display:block}
   .slot .x{position:absolute;top:8px;right:8px;border:0;background:#fff;border-radius:8px;padding:2px 8px;cursor:pointer;font-size:12px;border:1px solid var(--line)}
+  .sheetcopy{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:12px 16px;margin:0 0 14px}
+  .sheetcopy b{display:block} .sheetcopy span{font-size:13.5px;color:var(--ink2)}
+  .btn.green{background:#15803D;color:#fff}
   .final{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   #msg{font-size:14px;color:var(--c-fg)}
   #msg.ok{color:var(--g-fg)}
@@ -120,6 +123,8 @@
 
   <section>
     <div class="sh"><div class="num">3</div><h2>Scorecard: შეაფასეთ პასუხები</h2></div>
+    <div class="sheetcopy"><div><b>Scorecard Google Sheets-ში</b><span>სრული ცხრილი ყველა პლატფორმისთვის. დააკოპირეთ თქვენს Google Drive-ში და შეინახეთ.</span></div><a class="btn green" href="https://docs.google.com/spreadsheets/d/1LDtjdmBCC_rHRVgjnjV8yCyLRpJroCAnCY80ijENlR8/copy" target="_blank" rel="noopener">ასლის გაკეთება ↗</a></div>
+    <p class="note">ამ დავალების შეფასება ქვემოთ, ამავე გვერდზე შეავსეთ: სწორედ ის მოხვდება PDF-ში.</p>
     <div class="legend"><span class="chip c2">2 · სრულად</span><span class="chip c1">1 · ნაწილობრივ</span><span class="chip c0">0 · არა</span><span class="chip cn">N/T · არ შემოწმდა</span></div>
     <div class="tablewrap">
       <table class="sc" id="sc">
