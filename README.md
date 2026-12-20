@@ -23,6 +23,7 @@ Skillwill-ის კურსების პრაქტიკული და�
 
 | დღე | დავალება | რას ასწავლის |
 |---|---|---|
+| 16 | [წიგნების გაცვლა უბნის ბიბლიოთეკაში [KS9FX]](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-library-book-swap-patterns/) | სამკითხვიანი intake, ოთხი პატერნი ერთ დიალოგში და პატერნების ფურცელი. |
 | 15 | [ნაძვნარი 7 — რომელია გადახდის მოქმედი ვადა? [ZCL7A]](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-context-engineering-documents/) | კონტექსტის ინჟინერია, XML, წყაროს ციტირება და ქვითრის ფოტოს ამოკითხვა. |
 | 14 | [ექვსი ტექნიკა, ერთი საკონდიტრო: რომელი ღირს თავის ფასად?](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-advanced-reasoning-techniques/) | ექვსი advanced reasoning ტექნიკა ერთ მონაცემზე: ხარისხისა და ტოკენების შედარება, „ფასი ×“ (Google AI Studio) |
 | 12 | [ერთი დიდი prompt თუ სამი ნაბიჯი: ააწყე ჯაჭვი თავად](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/day-12-chaining/) | ამოცანის დაშლა და prompt-ების ჯაჭვი: ამოღება → დრაფტი → შემოწმება (Google AI Studio) |
