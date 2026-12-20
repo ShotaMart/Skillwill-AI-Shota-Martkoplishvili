@@ -14,6 +14,7 @@ Skillwill-ის კურსების პრაქტიკული და�
 
 | ლექცია | დავალება | რას ასწავლის |
 |---|---|---|
+| 15 | [ჰალუცინაციაზე ნადირობა [YTK7D]](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-hallucination-fact-checking/) | AI-ის პასუხების გადამოწმება და შედარება ხუთი ქართული ფაქტის მაგალითზე. |
 | 14 | [AI-ის ისტორიის ქვიზ-საიტი: 30 კითხვიდან საერთო რეიტინგამდე](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-ai-history-quiz-site/) | vibe coding Google AI Studio Build-ში: ქვიზის შედგენა AI-ით, საიტი Firebase Firestore-ით, გამოქვეყნება |
 | 13 | [ერთი პრომპტი, ოთხი პლატფორმა](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/intro-ai-lekcia-13/) | Grok, DeepSeek, Kimi და Qwen: ერთი და იგივე პრომპტები და შედარება Scorecard-ით |
 
