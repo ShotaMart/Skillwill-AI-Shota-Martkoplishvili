@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>პრომპტ ინჟინერიის ქვიზი: 50 ტესტი — პრაქტიკული დავალება</title>
+<meta name="description" content="უპასუხე 50 ტესტს პრომპტ ინჟინერიაში (prompt engineering quiz): few-shot, Chain-of-Thought, პრომპტების ჯაჭვი, პატერნები და ხუთი ქეისი. პასუხები PDF-ად ჩამოტვირთე. ავტორი: შოთა მარტყოფლიშვილი.">
+<meta name="author" content="შოთა მარტყოფლიშვილი (Shota Martkoplishvili)">
+<link rel="canonical" href="https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-prompt-engineering-review-quiz/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shota Martkoplishvili">
+<meta property="og:title" content="პრომპტ ინჟინერიის ქვიზი: 50 ტესტი — პრაქტიკული დავალება">
+<meta property="og:description" content="უპასუხე 50 ტესტს პრომპტ ინჟინერიაში (prompt engineering quiz): few-shot, Chain-of-Thought, პრომპტების ჯაჭვი, პატერნები და ხუთი ქეისი. პასუხები PDF-ად ჩამოტვირთე. ავტორი: შოთა მარტყოფლიშვილი.">
+<meta property="og:url" content="https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-prompt-engineering-review-quiz/">
+<meta property="og:image" content="https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/assets/og.png">
+<meta property="og:locale" content="ka_GE">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "@id": "https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-prompt-engineering-review-quiz/#resource",
+ "url": "https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-prompt-engineering-review-quiz/",
+ "name": "შემაჯამებელი ქვიზი: 50 ტესტი პრომპტ ინჟინერიაში",
+ "headline": "პრომპტ ინჟინერიის ქვიზი: 50 ტესტი — პრაქტიკული დავალება",
+ "description": "უპასუხე 50 ტესტს პრომპტ ინჟინერიაში (prompt engineering quiz): few-shot, Chain-of-Thought, პრომპტების ჯაჭვი, პატერნები და ხუთი ქეისი. პასუხები PDF-ად ჩამოტვირთე. ავტორი: შოთა მარტყოფლიშვილი.",
+ "inLanguage": "ka",
+ "learningResourceType": "პრაქტიკული დავალება",
+ "educationalLevel": "დამწყები",
+ "teaches": [
+  "prompt engineering",
+  "few-shot prompting",
+  "chain-of-thought",
+  "prompt chaining",
+  "prompt patterns",
+  "metaprompting"
+ ],
+ "keywords": "prompt engineering quiz, პრომპტ ინჟინერია, ქვიზი, ტესტი, few-shot, chain-of-thought, prompt chaining",
+ "isAccessibleForFree": true,
+ "datePublished": "2026-12-24",
+ "dateModified": "2026-12-24",
+ "image": "https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/assets/og.png",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "isPartOf": {
+  "@id": "https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/#page"
+ },
+ "about": "Prompt ინჟინერია, დიალოგური დიზაინი და უსაფრთხოების კონტროლის მექანიზმი",
+ "author": {
+  "@type": "Person",
+  "@id": "https://shotamart.github.io/#person",
+  "name": "Shota Martkoplishvili",
+  "alternateName": "შოთა მარტყოფლიშვილი",
+  "url": "https://shotamart.github.io/"
+ },
+ "provider": {
+  "@type": "EducationalOrganization",
+  "name": "Skillwill",
+  "url": "https://skillwill.edu.ge/"
+ }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f141c);--ink:light-dark(#111827,#eef1f5);--body:light-dark(#4b5563,#b6bfcb);--mut:light-dark(#6b7280,#8a95a5);
+--red:light-dark(#d52b1e,#ff5a4c);--redf:light-dark(#fef2f2,#2a1513);--redl:light-dark(#fecaca,#6b2620);
+--ok:light-dark(#17633f,#4ade80);--okf:light-dark(#ecfdf3,#0f2a1c);
+--card:light-dark(#f8fafc,#161d27);--line:light-dark(#e2e8f0,#2a3443);--navy:#0f172a;--field:light-dark(#ffffff,#0f141c)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Georgian","Segoe UI",Sylfaen,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
+.alt{background:var(--card)}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(23px,3vw,31px);line-height:1.15;margin:0 0 8px;font-weight:800}
+h3{font-size:19px;margin:0 0 4px;font-weight:800}
+p{margin:0 0 10px;max-width:72ch}
+a{color:var(--red)}
+.top{background:var(--navy);color:#fff}
+.top p{color:#cbd5e1;font-size:17px}
+.kick{color:#fca5a5;font-weight:600;font-size:15px;margin-bottom:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.facts span{border:1px solid #334155;border-radius:999px;padding:6px 14px;font-size:15px;color:#e2e8f0}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.mode{background:#111c33;border:1.5px solid #334155;border-radius:16px;padding:16px 18px}
+.mode b{display:block;font-size:18px;color:#fff}
+.tag{display:inline-block;background:#d52b1e;color:#fff;font-weight:800;border-radius:8px;padding:0 10px;margin-bottom:8px}
+.tag.g{background:#475569}
+.mode small{display:block;color:#cbd5e1;font-size:15px;line-height:1.5}
+.sub{color:var(--body)}
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.steps>li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.alt .steps>li{background:var(--field)}
+.n{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--red);font-weight:600;font-size:15px;min-height:30px}
+details p,details ul,details ol{color:var(--body);font-size:15px;margin:6px 0 0}
+details ul,details ol{padding-left:20px}
+details li{margin:3px 0}
+.k{font-weight:600;color:var(--ink)}
+.warn{background:var(--redf);border:1px solid var(--redl);border-radius:14px;padding:14px 16px;margin-top:16px}
+.q{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:600}
+.sample{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:6px;color:var(--ink);font-size:15px}
+.msgs{max-height:360px;overflow:auto;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 46px;margin:10px 0 0;font-size:15px}
+.msgs li{margin:3px 0}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.cp{font:inherit;font-size:14px;font-weight:600;background:none;border:1.5px solid var(--red);color:var(--red);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.cp:disabled{opacity:.45;cursor:not-allowed}
+.main{background:var(--red);color:#fff;border-color:var(--red)}
+.cp:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cell label{display:block;font-size:14px;color:var(--mut);margin-top:10px}
+input,textarea{font:inherit;font-size:16px;width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--red)}
+textarea{min-height:86px;resize:vertical}
+textarea.big{min-height:160px;font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;margin-top:10px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.nums label{font-size:14px;color:var(--mut);display:block}
+.nums .wide{grid-column:span 2}
+.check{display:grid;gap:6px;margin-top:10px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.check label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;font-size:15px}
+.ctrl{margin-top:10px;border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--field);color:var(--mut)}
+.ctrl.good{background:var(--okf);color:var(--ok);border-color:transparent}
+.ctrl.bad{background:var(--redf);color:var(--red);border-color:var(--redl)}
+.key{background:var(--okf);border-radius:10px;padding:8px 12px;margin-top:6px;color:var(--ok);font-weight:600;font-size:15px}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+.cmp th{color:var(--mut);font-weight:600;font-size:14px}
+.cmp td.y{color:var(--ok);font-weight:600}
+.cmp td.x{color:var(--red);font-weight:600}
+.cmp td.r{color:var(--ok);font-weight:800}
+.tablewrap{overflow-x:auto}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.met{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:grid;grid-template-columns:12em minmax(0,1fr) 5.5em;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:7px}
+.row .v{text-align:right;font-weight:600}
+.concl{display:grid;gap:12px;margin-top:16px}
+.concl label{font-weight:600}
+.note{color:var(--mut);font-size:14px}
+.status{font-size:15px;font-weight:600}
+.status.err{color:var(--red)}
+@media(max-width:900px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.modes,.res{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:8em minmax(0,1fr) 4.5em}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+.quiz{display:grid;gap:14px;margin-top:18px}
+.qz{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0;background:var(--card);scroll-margin-top:16px}
+.alt .qz{background:var(--field)}
+.qz legend{float:left;width:100%;padding:0;margin:0 0 10px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;font-weight:600}
+.qz legend+*{clear:both}
+.qz .case{margin-bottom:12px;color:var(--body)}
+.qz .case ul{margin:0 0 10px;padding-left:22px}
+.qz .case p:last-child{color:var(--ink);margin-bottom:0}
+.opt{display:grid;grid-template-columns:24px 20px minmax(0,1fr);gap:8px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;white-space:pre-line}
+.opt:hover{border-color:var(--red)}
+.opt:has(input:checked){border-color:var(--red);background:var(--redf)}
+.opt:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.opt input{width:20px;height:20px;min-height:0;margin:3px 0 0;accent-color:var(--red)}
+.opt b{font-weight:800}
+.left{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.left a{min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- ============ თავი: რა არის დავალება ============ -->
+<header class="band top">
+ <div class="wrap">
+  <div class="kick">Prompt ინჟინერია • შემაჯამებელი ქვიზი</div>
+  <h1>შემაჯამებელი ქვიზი: 50 ტესტი პრომპტ ინჟინერიაში</h1>
+  <p>ქვიზი აჯამებს კურსის 1–18 დღეებს. თითო კითხვაზე აირჩიე ერთი პასუხი, ბოლოს კი ჩამოტვირთე PDF შენი პასუხებით. ყველა საჭირო წყარო და მონაცემი კითხვებშია.</p>
+  <div class="facts"><span>50 ტესტი</span><span>თითო კითხვაზე ერთი სწორი პასუხი</span><span>თითო სწორი პასუხი 2 ქულა, სულ 100</span></div>
+  <div class="modes">
+   <div class="mode"><span class="tag">A</span><b>კითხვები 1–30</b><small>ძირითადი ცნებები და ტექნიკები.</small></div>
+   <div class="mode"><span class="tag">B</span><b>კითხვები 31–45</b><small>ტექნიკების გამოყენება.</small></div>
+   <div class="mode"><span class="tag">C</span><b>კითხვები 46–50</b><small>ქეისები მოცემული მონაცემებით.</small></div>
+   <div class="mode"><span class="tag g">PDF</span><b>ჩაბარება</b><small>ჩამოტვირთე შენი პასუხები.</small></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="setup">
+ <div class="wrap">
+  <h2>როგორ შეასრულო</h2>
+  <ol class="steps">
+   <li><span class="n">1</span><div><h3>აირჩიე პასუხები</h3>
+    <p>წაიკითხე კითხვა და მონიშნე ერთი პასუხი.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>პასუხის შესაცვლელად უბრალოდ სხვა ვარიანტს დააჭირე.</li>
+     <li>პასუხი მაშინვე ინახება ამ ბრაუზერში. გვერდის განახლების შემდეგაც დაგხვდება.</li>
+    </ul></details></div></li>
+   <li><span class="n">2</span><div><h3>შეამოწმე, რა დაგრჩა</h3>
+    <p>გვერდის ბოლოს ჩანს კითხვები, რომლებზეც პასუხი ჯერ არ აგირჩევია.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li>დააჭირე კითხვის ნომერს და პირდაპირ მასთან გადახვალ.</li>
+    </ul></details></div></li>
+   <li><span class="n">3</span><div><h3>ჩამოტვირთე PDF</h3>
+    <p>ატვირთე ფაილი სასწავლო პორტალზე.</p>
+    <details><summary>მინიშნება</summary><ul>
+     <li><span class="k">ჩამოტვირთე PDF</span> ჩაირთვება, როცა 50-ვე კითხვაზე აირჩევ პასუხს.</li>
+     <li>ქვიზი ერთ მოწყობილობაზე და ერთ ბრაუზერში დაასრულე, რადგან პასუხები სხვაგან არ გადადის.</li>
+    </ul></details></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band alt" id="partA">
+ <div class="wrap">
+  <h2>A. ძირითადი ცნებები და ტექნიკები</h2>
+  <p class="sub">კითხვები 1–30.</p>
+  <div class="quiz" id="listA"></div>
+ </div>
+</section>
+
+<section class="band" id="partB">
+ <div class="wrap">
+  <h2>B. ტექნიკების გამოყენება</h2>
+  <p class="sub">კითხვები 31–45.</p>
+  <div class="quiz" id="listB"></div>
+ </div>
+</section>
+
+<section class="band alt" id="partC">
+ <div class="wrap">
+  <h2>C. ქეისები</h2>
+  <p class="sub">კითხვები 46–50. უპასუხე მხოლოდ ქეისში მოცემული მონაცემებით.</p>
+  <div class="quiz" id="listC"></div>
+ </div>
+</section>
+
+<section class="band" id="results">
+ <div class="wrap">
+  <h2>ჩაბარება</h2>
+  <div class="ctrl" id="ctrl1" role="status">პასუხი ჯერ არ აგირჩევია.</div>
+  <nav class="left" id="left" aria-label="უპასუხო კითხვები"></nav>
+  <div class="act" style="margin-top:20px">
+   <button class="cp main" id="download" type="button">ჩამოტვირთე PDF</button>
+   <button class="cp" id="reset" type="button">გასუფთავება</button>
+   <span class="status" id="status" role="status" aria-live="polite"></span>
+  </div>
+  <p class="note" id="missing" style="margin-top:8px"></p>
+  <p class="note">PDF ჩამოტვირთე და ატვირთე სასწავლო პორტალზე. პასუხები მხოლოდ შენს ბრაუზერში ინახება და არსად იგზავნება.</p>
+  <p class="note" style="margin-top:28px;font-size:13px">ავტორი: <a href="https://shotamart.github.io/" style="color:inherit">შოთა მარტყოფლიშვილი</a> · Skillwill · <a href="../" style="color:inherit">ყველა დავალება</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.ka" rel="license" style="color:inherit">CC BY 4.0</a></p>
+ </div>
+</section>
+
+<script src="questions.js"></script>
+<script>
+{
+/* ================= კონფიგურაცია: ყოველ დავალებაზე იცვლება ================= */
+const CFG={
+ KEY:"prompt-engineering-review-quiz-2026-12",                      // localStorage გასაღები, უნიკალური
+ PDF_FILE:"შემაჯამებელი ქვიზი - ჩემი პასუხები.pdf",                    // სტუდენტის PDF-ის სახელი
+ PDF_KICK:"SKILLWILL · Prompt ინჟინერია · დღეები 1–18",
+ PDF_TITLE:"შემაჯამებელი ქვიზი: 50 ტესტი პრომპტ ინჟინერიაში"
+};
+const PROMPTS={},SAMPLES={},CHECKS={},COPY={},ENABLE={};
+const L=["ა","ბ","გ","დ"],Q=window.QUIZ||[];
+/* ჯგუფის პასუხი ინახება დამალულ ველში (#q1…#q50); ღილაკები მას მიჰყვება drawResults-ში */
+Q.forEach((q,i)=>{
+ const n=i+1,h=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+ const box=document.getElementById(n<=30?"listA":n<=45?"listB":"listC");
+ box.insertAdjacentHTML("beforeend",`<fieldset class="qz" id="k${n}"><legend><span class="n">${n}</span><span>${h(q.t)}</span></legend>`+
+  (q.b?`<div class="case">${q.b}</div>`:"")+`<div>`+
+  q.o.map((o,j)=>`<label class="opt"><input type="radio" name="r${n}" value="${L[j]}"><b>${L[j]}.</b><span>${h(o)}</span></label>`).join("")+
+  `</div><input type="hidden" id="q${n}" data-s data-req="${n}"></fieldset>`);
+});
+document.addEventListener("change",e=>{
+ if(e.target.type!=="radio")return;
+ const f=document.getElementById("q"+e.target.name.slice(1));f.value=e.target.value;f.dispatchEvent(new Event("input"));
+});
+const CONTROLS={ctrl1:()=>{const d=Q.length-missing().length;return d?{ok:d===Q.length,text:`პასუხი არჩეულია: ${d} / ${Q.length}`}:null}};
+const REVEAL=()=>false;
+function drawResults(){
+ document.querySelectorAll(".opt input").forEach(r=>{r.checked=v("q"+r.name.slice(1))===r.value});
+ $("left").innerHTML=missing().map(n=>`<a href="#k${n}" aria-label="კითხვა ${n}">${n}</a>`).join("");
+}
+/* PDF-ის პირველ გვერდზე: პასუხების ცხრილი, 5 სვეტი × 10 სტრიქონი */
+const PDF_TOP=row=>[row("ჩემი პასუხები",{size:26,weight:700,color:"#a92118"}),
+ ...Array.from({length:10},(_,r)=>({...row("",{size:26,weight:700}),cells:[0,1,2,3,4].map(c=>(r+1+c*10)+" — "+v("q"+(r+1+c*10)))}))];
+/* ================= ქვემოთ ძრავაა: ჩვეულებრივ არ იცვლება ================= */
+
+const $=id=>document.getElementById(id);
+let S={};try{S=JSON.parse(localStorage.getItem(CFG.KEY)||"{}")}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(CFG.KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const v=id=>($(id)?.value||"").trim();
+
+for(const k in PROMPTS){const el=$(k+"Text");if(el)el.textContent=PROMPTS[k]}
+for(const k in SAMPLES){const el=$(k);if(el)el.textContent=SAMPLES[k]}
+for(const k in CHECKS){const el=$(k);if(el)el.innerHTML=`<b>ჩეკლისტი: გაშვებამდე მონიშნე</b>`+CHECKS[k].map((t,i)=>`<label for="${k}_${i}"><input type="checkbox" id="${k}_${i}" data-s>${esc(t)}</label>`).join("")}
+
+const fields=document.querySelectorAll("[data-s]");
+const val=f=>f.type==="checkbox"?f.checked:f.value;
+for(const f of fields){
+ if(S[f.id]!=null){if(f.type==="checkbox")f.checked=!!S[f.id];else f.value=S[f.id]}
+ const h=()=>{S[f.id]=val(f);save();draw()};
+ f.addEventListener("input",h);f.addEventListener("change",h);
+}
+const msg=$("status");
+const setStatus=(t,err)=>{msg.textContent=t;msg.className="status"+(err?" err":"")};
+async function copyText(text,btn){
+ const o=btn.textContent;
+ try{await navigator.clipboard.writeText(text);btn.textContent="დაკოპირდა ✓"}
+ catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.append(ta);ta.select();
+  try{document.execCommand("copy");btn.textContent="დაკოპირდა ✓"}catch(e2){btn.textContent="ვერ დაკოპირდა: მონიშნე ტექსტი ხელით"}ta.remove()}
+ setTimeout(()=>btn.textContent=o,1600);
+}
+document.querySelectorAll("button[data-copy]").forEach(b=>b.addEventListener("click",()=>{const f=COPY[b.dataset.copy];if(f)copyText(f(),b)}));
+
+function missing(){return [...document.querySelectorAll("[data-req]")].filter(f=>!v(f.id)).map(f=>f.dataset.req)}
+function draw(){
+ for(const id in CONTROLS){const el=$(id);if(!el)continue;if(!el.dataset.empty)el.dataset.empty=el.textContent;const r=CONTROLS[id]();
+  if(!r){el.className="ctrl";el.textContent=el.dataset.empty}else{el.className="ctrl "+(r.ok?"good":"bad");el.textContent=r.text}}
+ for(const id in ENABLE){const b=$(id);if(!b)continue;b.disabled=!ENABLE[id]();const n=$(id+"n");if(n)n.style.display=b.disabled?"":"none"}
+ drawResults(REVEAL());
+ const m=missing();
+ $("download").disabled=!!m.length||busy;
+ $("missing").textContent=m.length?"PDF-ისთვის პასუხი აირჩიე ყველა კითხვაზე. დაგრჩა: "+m.length+".":"ყველა კითხვაზე პასუხი არჩეულია. შეგიძლია PDF ჩამოტვირთო.";
+}
+
+let armed=false;
+$("reset").addEventListener("click",ev=>{
+ if(!armed){armed=true;ev.target.textContent="დიახ, წაშალე ყველაფერი";setStatus("კიდევ ერთხელ დააჭირე წასაშლელად.");setTimeout(()=>{armed=false;ev.target.textContent="გასუფთავება"},4000);return}
+ armed=false;ev.target.textContent="გასუფთავება";S={};save();for(const f of fields){if(f.type==="checkbox")f.checked=false;else f.value=""}draw();setStatus("ჩანაწერები გასუფთავდა.");
+});
+
+/* ---------- PDF: canvas → JPEG → PDF, ბიბლიოთეკის გარეშე ---------- */
+let busy=false;
+const PX={w:1240,h:1754,left:72,top:170,bottom:80};
+const FONT='"Noto Sans Georgian","Segoe UI",Sylfaen,sans-serif';
+function wrap(ctx,text,width){
+ const out=[];
+ for(const para of String(text).split(/\r?\n/)){
+  let line="";
+  for(const word of para.trim().split(/\s+/)){
+   if(!word)continue;
+   const ext=line?line+" "+word:word;
+   if(ctx.measureText(ext).width<=width){line=ext;continue}
+   if(line)out.push(line);
+   line="";
+   for(const ch of word){if(line&&ctx.measureText(line+ch).width>width){out.push(line);line=""}line+=ch}
+  }
+  out.push(line);
+ }
+ return out;
+}
+async function buildPages(){
+ const canvas=document.createElement("canvas");canvas.width=PX.w;canvas.height=PX.h;
+ const ctx=canvas.getContext("2d",{alpha:false});
+ const W=PX.w-2*PX.left;
+ const blocks=[];
+ const row=(text,o={})=>({text,size:o.size||22,weight:o.weight||400,color:o.color||"#111827",gap:o.gap||0,indent:o.indent||0});
+ const para=(text,o={})=>{ctx.font=(o.weight||400)+" "+(o.size||22)+"px "+FONT;return wrap(ctx,text,W-(o.indent||0)).map(l=>row(l,o))};
+ const head=t=>row(t,{size:26,weight:700,color:"#a92118",gap:12});
+ for(const r of PDF_TOP(row))blocks.push([r]);
+ blocks.push([row("",{size:16})],[head("არჩეული პასუხების ტექსტი")]);
+ Q.forEach((q,i)=>{const a=v("q"+(i+1));blocks.push(para((i+1)+". "+a+". "+(q.o[L.indexOf(a)]||""),{size:20}),[row("",{size:5})])});
+ const lineH=r=>Math.round(r.size*1.55)+r.gap;
+ const cap=PX.h-PX.top-PX.bottom;
+ const pages=[];let cur=[],used=0;
+ for(const bk of blocks){
+  const h=bk.reduce((s,r)=>s+lineH(r),0);
+  if(used+h>cap&&cur.length){pages.push(cur);cur=[];used=0}
+  for(const r of bk){if(used+lineH(r)>cap){pages.push(cur);cur=[];used=0}cur.push(r);used+=lineH(r)}
+ }
+ if(cur.length)pages.push(cur);
+ const jpegs=[];
+ for(let pg=0;pg<pages.length;pg++){
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,PX.w,PX.h);
+  ctx.fillStyle="#bf281e";ctx.fillRect(PX.left,50,7,72);
+  ctx.font="700 20px "+FONT;ctx.fillText(CFG.PDF_KICK,PX.left+20,77,W-20);
+  ctx.fillStyle="#111827";ctx.font="700 30px "+FONT;
+  ctx.fillText(CFG.PDF_TITLE,PX.left+20,118,W-20);
+  let y=PX.top;
+  for(const r of pages[pg]){
+   y+=r.gap;
+   ctx.fillStyle=r.color;ctx.font=r.weight+" "+r.size+"px "+FONT;
+   if(r.cells)r.cells.forEach((c,i)=>ctx.fillText(c,PX.left+i*W/5,y+r.size));
+   else ctx.fillText(r.text,PX.left+r.indent,y+r.size,W-r.indent);
+   y+=Math.round(r.size*1.55);
+  }
+  ctx.fillStyle="#475569";ctx.font="18px "+FONT;
+  ctx.fillText("გვერდი "+(pg+1)+" / "+pages.length,PX.left,PX.h-36);
+  const blob=await new Promise((res,rej)=>canvas.toBlob(x=>x?res(x):rej(new Error("jpeg")),"image/jpeg",0.93));
+  jpegs.push(new Uint8Array(await blob.arrayBuffer()));
+ }
+ return jpegs;
+}
+function makePdf(jpegs){
+ const enc=new TextEncoder();const parts=[];const offsets=[0];let pos=0;
+ const add=p=>{const b=typeof p==="string"?enc.encode(p):p;parts.push(b);pos+=b.length};
+ const obj=(id,content)=>{offsets[id]=pos;add(id+" 0 obj\n");for(const c of content)add(c);add("\nendobj\n")};
+ add("%PDF-1.4\n");
+ obj(1,["<< /Type /Catalog /Pages 2 0 R >>"]);
+ obj(2,["<< /Type /Pages /Count "+jpegs.length+" /Kids ["+jpegs.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"] >>"]);
+ const paint="q 595.28 0 0 841.89 0 0 cm /PageImage Do Q\n";
+ jpegs.forEach((j,i)=>{
+  const id=3+3*i;
+  obj(id,["<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /PageImage "+(id+1)+" 0 R >> >> /Contents "+(id+2)+" 0 R >>"]);
+  obj(id+1,["<< /Type /XObject /Subtype /Image /Width "+PX.w+" /Height "+PX.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+j.length+" >>\nstream\n",j,"\nendstream"]);
+  obj(id+2,["<< /Length "+paint.length+" >>\nstream\n"+paint+"endstream"]);
+ });
+ const xref=pos;
+ add("xref\n0 "+offsets.length+"\n0000000000 65535 f \n");
+ for(const o of offsets.slice(1))add(String(o).padStart(10,"0")+" 00000 n \n");
+ add("trailer\n<< /Size "+offsets.length+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
+ return new Blob(parts,{type:"application/pdf"});
+}
+$("download").addEventListener("click",async()=>{
+ if(busy||missing().length)return;
+ busy=true;draw();setStatus("PDF მზადდება…");
+ try{
+  await Promise.race([Promise.all([document.fonts?.load("700 24px 'Noto Sans Georgian'"),document.fonts?.load("400 24px 'Noto Sans Georgian'")]),new Promise(r=>setTimeout(r,1500))]);
+  const url=URL.createObjectURL(makePdf(await buildPages()));
+  const a=document.createElement("a");a.href=url;a.download=CFG.PDF_FILE;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  setStatus("PDF მზადაა. ატვირთე სასწავლო პორტალზე.");
+ }catch(e){setStatus("PDF ვერ შეიქმნა. ისევ სცადე.",true)}
+ finally{busy=false;draw()}
+});
+draw();
+}
+</script>
+</body>
+</html>
