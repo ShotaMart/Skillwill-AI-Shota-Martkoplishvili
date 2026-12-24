@@ -14,6 +14,7 @@ Skillwill-ის კურსების პრაქტიკული და�
 
 | ლექცია | დავალება | რას ასწავლის |
 |---|---|---|
+| 17 | [Claude და Dot — სიახლიდან ქართულ ნიუსქარდამდე [2468X]](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-claude-dot-news-card/) | Claude ამზადებს OpenAI-ის სიახლის ანგარიშს. Dot საერთო საქაღალდეში კითხულობს ანგარიშს და ქმნის ქართულ ნიუსქარდს. |
 | 17 | [როგორ მუშაობს AI — ქართული საიტი [5H24R]](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-mit-learn-georgian-site/) | Google AI Studio Build, რვა ქართული გვერდი, გამოქვეყნება და სქრინშოტებით ჩაბარება. |
 | 16 | [თარო 16 — ონლაინმაღაზიის AI ასისტენტი [9A3ZW]](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-online-store-ai-readiness/) | ონლაინმაღაზიის ქეისზე ჩამოაყალიბე მონაცემთა გამოყენების სამი წესი და დაახარისხე 15 AI პროდუქტი. |
 | 15 | [ჰალუცინაციაზე ნადირობა [YTK7D]](https://shotamart.github.io/Skillwill-AI-Shota-Martkoplishvili/shota-martkoplishvili-hallucination-fact-checking/) | AI-ის პასუხების გადამოწმება და შედარება ხუთი ქართული ფაქტის მაგალითზე. |
